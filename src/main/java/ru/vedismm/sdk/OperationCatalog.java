@@ -1,0 +1,932 @@
+package ru.vedismm.sdk;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/** Canonical immutable user-operation catalog for VediSMM API contract 1.0.0. */
+public final class OperationCatalog {
+    private static final Map<String, Operation> OPERATIONS = Map.ofEntries(
+            Map.entry(
+                    "cancelAccountConnection",
+                    new Operation(
+                            "cancelAccountConnection",
+                            "DELETE",
+                            "/connection-sessions/{id}",
+                            true,
+                            List.of("accounts:write"),
+                            List.of(),
+                            List.of("204", "401", "403", "404", "409", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "changePassword",
+                    new Operation(
+                            "changePassword",
+                            "PUT",
+                            "/me/password",
+                            true,
+                            List.of("profile:write"),
+                            List.of("application/json"),
+                            List.of("204", "400", "401", "403", "413", "415", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "checkPostConstraints",
+                    new Operation(
+                            "checkPostConstraints",
+                            "POST",
+                            "/posts/constraints",
+                            true,
+                            List.of("posts:read"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "413", "415", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "confirmAccountConnection",
+                    new Operation(
+                            "confirmAccountConnection",
+                            "POST",
+                            "/connection-sessions/{id}/confirm",
+                            true,
+                            List.of("accounts:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
+                            List.of("authenticated", "idempotency_key"))),
+            Map.entry(
+                    "createContentTemplate",
+                    new Operation(
+                            "createContentTemplate",
+                            "POST",
+                            "/me/templates",
+                            true,
+                            List.of("profile:write"),
+                            List.of("application/json"),
+                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "createGroup",
+                    new Operation(
+                            "createGroup",
+                            "POST",
+                            "/groups",
+                            true,
+                            List.of("groups:write"),
+                            List.of("application/json"),
+                            List.of("201", "400", "401", "403", "413", "415", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "createPersonalToken",
+                    new Operation(
+                            "createPersonalToken",
+                            "POST",
+                            "/personal-tokens",
+                            true,
+                            List.of("profile:write"),
+                            List.of("application/json"),
+                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "createPostDraft",
+                    new Operation(
+                            "createPostDraft",
+                            "POST",
+                            "/posts",
+                            true,
+                            List.of("posts:write"),
+                            List.of("application/json"),
+                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "500"),
+                            List.of("authenticated", "idempotency_key"))),
+            Map.entry(
+                    "createWebhook",
+                    new Operation(
+                            "createWebhook",
+                            "POST",
+                            "/webhooks",
+                            true,
+                            List.of("webhooks:write"),
+                            List.of("application/json"),
+                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "500"),
+                            List.of("authenticated", "idempotency_key"))),
+            Map.entry(
+                    "deleteContentTemplate",
+                    new Operation(
+                            "deleteContentTemplate",
+                            "DELETE",
+                            "/me/templates/{id}",
+                            true,
+                            List.of("profile:write"),
+                            List.of(),
+                            List.of("204", "401", "403", "404", "412", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "deleteGroup",
+                    new Operation(
+                            "deleteGroup",
+                            "DELETE",
+                            "/groups/{id}",
+                            true,
+                            List.of("groups:write"),
+                            List.of(),
+                            List.of("204", "401", "403", "404", "412", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "deleteMe",
+                    new Operation(
+                            "deleteMe",
+                            "DELETE",
+                            "/me",
+                            true,
+                            List.of("profile:write"),
+                            List.of("application/json"),
+                            List.of("202", "400", "401", "403", "409", "413", "415", "422", "500"),
+                            List.of("async_job", "authenticated", "idempotency_key"))),
+            Map.entry(
+                    "deleteMedia",
+                    new Operation(
+                            "deleteMedia",
+                            "DELETE",
+                            "/media/{id}",
+                            true,
+                            List.of("media:write"),
+                            List.of(),
+                            List.of("204", "401", "403", "404", "409", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "deletePostDraft",
+                    new Operation(
+                            "deletePostDraft",
+                            "DELETE",
+                            "/posts/{id}",
+                            true,
+                            List.of("posts:write"),
+                            List.of(),
+                            List.of("204", "401", "403", "404", "409", "412", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "deletePostEverywhere",
+                    new Operation(
+                            "deletePostEverywhere",
+                            "POST",
+                            "/posts/{id}/delete-everywhere",
+                            true,
+                            List.of("posts:publish"),
+                            List.of("application/json"),
+                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
+                            List.of("async_job", "authenticated", "idempotency_key"))),
+            Map.entry(
+                    "deleteWebhook",
+                    new Operation(
+                            "deleteWebhook",
+                            "DELETE",
+                            "/webhooks/{webhook_id}",
+                            true,
+                            List.of("webhooks:write"),
+                            List.of(),
+                            List.of("204", "401", "403", "404", "412", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "disconnectAccount",
+                    new Operation(
+                            "disconnectAccount",
+                            "DELETE",
+                            "/accounts/{id}",
+                            true,
+                            List.of("accounts:write"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "409", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "forgotPassword",
+                    new Operation(
+                            "forgotPassword",
+                            "POST",
+                            "/auth/forgot-password",
+                            false,
+                            List.of(),
+                            List.of("application/json"),
+                            List.of("202", "400", "413", "415", "422", "429", "500", "503"),
+                            List.of("async_job"))),
+            Map.entry(
+                    "getAccount",
+                    new Operation(
+                            "getAccount",
+                            "GET",
+                            "/accounts/{id}",
+                            true,
+                            List.of("accounts:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getAccountConnection",
+                    new Operation(
+                            "getAccountConnection",
+                            "GET",
+                            "/connection-sessions/{id}",
+                            true,
+                            List.of("accounts:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getAnalyticsAudience",
+                    new Operation(
+                            "getAnalyticsAudience",
+                            "GET",
+                            "/analytics/audience",
+                            true,
+                            List.of("analytics:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getAnalyticsNetworks",
+                    new Operation(
+                            "getAnalyticsNetworks",
+                            "GET",
+                            "/analytics/networks",
+                            true,
+                            List.of("analytics:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getAnalyticsSummary",
+                    new Operation(
+                            "getAnalyticsSummary",
+                            "GET",
+                            "/analytics/summary",
+                            true,
+                            List.of("analytics:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getAnalyticsTimeseries",
+                    new Operation(
+                            "getAnalyticsTimeseries",
+                            "GET",
+                            "/analytics/timeseries",
+                            true,
+                            List.of("analytics:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getContentTemplate",
+                    new Operation(
+                            "getContentTemplate",
+                            "GET",
+                            "/me/templates/{id}",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getGroup",
+                    new Operation(
+                            "getGroup",
+                            "GET",
+                            "/groups/{id}",
+                            true,
+                            List.of("groups:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getMe",
+                    new Operation(
+                            "getMe",
+                            "GET",
+                            "/me",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getMedia",
+                    new Operation(
+                            "getMedia",
+                            "GET",
+                            "/media/{id}",
+                            true,
+                            List.of("media:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getMediaContent",
+                    new Operation(
+                            "getMediaContent",
+                            "GET",
+                            "/media/{id}/content",
+                            true,
+                            List.of("media:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated", "binary_response"))),
+            Map.entry(
+                    "getNetwork",
+                    new Operation(
+                            "getNetwork",
+                            "GET",
+                            "/networks/{key}",
+                            true,
+                            List.of("networks:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getOpenApi",
+                    new Operation(
+                            "getOpenApi",
+                            "GET",
+                            "/openapi.json",
+                            false,
+                            List.of(),
+                            List.of(),
+                            List.of("200", "500"),
+                            List.of())),
+            Map.entry(
+                    "getPersonalToken",
+                    new Operation(
+                            "getPersonalToken",
+                            "GET",
+                            "/personal-tokens/{id}",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getPost",
+                    new Operation(
+                            "getPost",
+                            "GET",
+                            "/posts/{id}",
+                            true,
+                            List.of("posts:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getPublicationJob",
+                    new Operation(
+                            "getPublicationJob",
+                            "GET",
+                            "/jobs/{job_id}",
+                            true,
+                            List.of("jobs:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getSession",
+                    new Operation(
+                            "getSession",
+                            "GET",
+                            "/sessions/{id}",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getSignatures",
+                    new Operation(
+                            "getSignatures",
+                            "GET",
+                            "/me/signatures",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getSignedMediaContent",
+                    new Operation(
+                            "getSignedMediaContent",
+                            "GET",
+                            "/media-content",
+                            false,
+                            List.of(),
+                            List.of(),
+                            List.of("200", "404", "422", "500"),
+                            List.of("binary_response"))),
+            Map.entry(
+                    "getWebhook",
+                    new Operation(
+                            "getWebhook",
+                            "GET",
+                            "/webhooks/{webhook_id}",
+                            true,
+                            List.of("webhooks:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getWebhookDelivery",
+                    new Operation(
+                            "getWebhookDelivery",
+                            "GET",
+                            "/webhooks/{webhook_id}/deliveries/{delivery_id}",
+                            true,
+                            List.of("webhooks:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "listAccounts",
+                    new Operation(
+                            "listAccounts",
+                            "GET",
+                            "/accounts",
+                            true,
+                            List.of("accounts:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listAnalyticsPosts",
+                    new Operation(
+                            "listAnalyticsPosts",
+                            "GET",
+                            "/analytics/posts",
+                            true,
+                            List.of("analytics:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listAuditEvents",
+                    new Operation(
+                            "listAuditEvents",
+                            "GET",
+                            "/audit-events",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listCalendarEvents",
+                    new Operation(
+                            "listCalendarEvents",
+                            "GET",
+                            "/calendar",
+                            true,
+                            List.of("calendar:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listContentTemplates",
+                    new Operation(
+                            "listContentTemplates",
+                            "GET",
+                            "/me/templates",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listGroups",
+                    new Operation(
+                            "listGroups",
+                            "GET",
+                            "/groups",
+                            true,
+                            List.of("groups:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listMedia",
+                    new Operation(
+                            "listMedia",
+                            "GET",
+                            "/media",
+                            true,
+                            List.of("media:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listNetworks",
+                    new Operation(
+                            "listNetworks",
+                            "GET",
+                            "/networks",
+                            true,
+                            List.of("networks:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "listPersonalTokens",
+                    new Operation(
+                            "listPersonalTokens",
+                            "GET",
+                            "/personal-tokens",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "listPosts",
+                    new Operation(
+                            "listPosts",
+                            "GET",
+                            "/posts",
+                            true,
+                            List.of("posts:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listPublicationJobs",
+                    new Operation(
+                            "listPublicationJobs",
+                            "GET",
+                            "/jobs",
+                            true,
+                            List.of("jobs:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listSessions",
+                    new Operation(
+                            "listSessions",
+                            "GET",
+                            "/sessions",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "listWebhookDeliveries",
+                    new Operation(
+                            "listWebhookDeliveries",
+                            "GET",
+                            "/webhooks/{webhook_id}/deliveries",
+                            true,
+                            List.of("webhooks:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "404", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listWebhooks",
+                    new Operation(
+                            "listWebhooks",
+                            "GET",
+                            "/webhooks",
+                            true,
+                            List.of("webhooks:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "login",
+                    new Operation(
+                            "login",
+                            "POST",
+                            "/auth/login",
+                            false,
+                            List.of(),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "413", "415", "422", "429", "500", "503"),
+                            List.of())),
+            Map.entry(
+                    "logout",
+                    new Operation(
+                            "logout",
+                            "POST",
+                            "/auth/logout",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("204", "401", "403", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "logoutAll",
+                    new Operation(
+                            "logoutAll",
+                            "POST",
+                            "/auth/logout-all",
+                            true,
+                            List.of("profile:read"),
+                            List.of(),
+                            List.of("204", "401", "403", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "ping",
+                    new Operation(
+                            "ping", "GET", "/ping", false, List.of(), List.of(), List.of("200", "500"), List.of())),
+            Map.entry(
+                    "publishPost",
+                    new Operation(
+                            "publishPost",
+                            "POST",
+                            "/posts/{id}/publish",
+                            true,
+                            List.of("posts:publish"),
+                            List.of("application/json"),
+                            List.of("202", "400", "401", "403", "404", "409", "412", "413", "415", "422", "500"),
+                            List.of("async_job", "authenticated", "idempotency_key"))),
+            Map.entry(
+                    "refresh",
+                    new Operation(
+                            "refresh",
+                            "POST",
+                            "/auth/refresh",
+                            false,
+                            List.of(),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "413", "415", "422", "429", "500", "503"),
+                            List.of())),
+            Map.entry(
+                    "register",
+                    new Operation(
+                            "register",
+                            "POST",
+                            "/auth/register",
+                            false,
+                            List.of(),
+                            List.of("application/json"),
+                            List.of("202", "400", "413", "415", "422", "429", "500", "503"),
+                            List.of("async_job"))),
+            Map.entry(
+                    "replaceGroupAccounts",
+                    new Operation(
+                            "replaceGroupAccounts",
+                            "PUT",
+                            "/groups/{id}/accounts",
+                            true,
+                            List.of("groups:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "412", "413", "415", "422", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "replaceSignatures",
+                    new Operation(
+                            "replaceSignatures",
+                            "PUT",
+                            "/me/signatures",
+                            true,
+                            List.of("profile:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "413", "415", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "resendVerification",
+                    new Operation(
+                            "resendVerification",
+                            "POST",
+                            "/auth/email/resend",
+                            false,
+                            List.of(),
+                            List.of("application/json"),
+                            List.of("202", "400", "413", "415", "422", "429", "500", "503"),
+                            List.of("async_job"))),
+            Map.entry(
+                    "resetPassword",
+                    new Operation(
+                            "resetPassword",
+                            "POST",
+                            "/auth/reset-password",
+                            false,
+                            List.of(),
+                            List.of("application/json"),
+                            List.of("204", "400", "413", "415", "422", "429", "500", "503"),
+                            List.of())),
+            Map.entry(
+                    "retryPostTargets",
+                    new Operation(
+                            "retryPostTargets",
+                            "POST",
+                            "/posts/{id}/retry",
+                            true,
+                            List.of("posts:publish"),
+                            List.of("application/json"),
+                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
+                            List.of("async_job", "authenticated", "idempotency_key"))),
+            Map.entry(
+                    "retryWebhookDelivery",
+                    new Operation(
+                            "retryWebhookDelivery",
+                            "POST",
+                            "/webhooks/{webhook_id}/deliveries/{delivery_id}/retry",
+                            true,
+                            List.of("webhooks:write"),
+                            List.of("application/json"),
+                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
+                            List.of("async_job", "authenticated", "idempotency_key"))),
+            Map.entry(
+                    "revokePersonalToken",
+                    new Operation(
+                            "revokePersonalToken",
+                            "DELETE",
+                            "/personal-tokens/{id}",
+                            true,
+                            List.of("profile:write"),
+                            List.of(),
+                            List.of("204", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "revokeSession",
+                    new Operation(
+                            "revokeSession",
+                            "DELETE",
+                            "/sessions/{id}",
+                            true,
+                            List.of("profile:write"),
+                            List.of(),
+                            List.of("204", "401", "403", "404", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "rotatePersonalToken",
+                    new Operation(
+                            "rotatePersonalToken",
+                            "POST",
+                            "/personal-tokens/{id}/rotate",
+                            true,
+                            List.of("profile:write"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "409", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "rotateWebhookSecret",
+                    new Operation(
+                            "rotateWebhookSecret",
+                            "POST",
+                            "/webhooks/{webhook_id}/rotate-secret",
+                            true,
+                            List.of("webhooks:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
+                            List.of("authenticated", "idempotency_key"))),
+            Map.entry(
+                    "schedulePost",
+                    new Operation(
+                            "schedulePost",
+                            "POST",
+                            "/posts/{id}/schedule",
+                            true,
+                            List.of("posts:publish"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "startAccountConnection",
+                    new Operation(
+                            "startAccountConnection",
+                            "POST",
+                            "/connection-sessions",
+                            true,
+                            List.of("accounts:write"),
+                            List.of("application/json"),
+                            List.of("200", "201", "400", "401", "403", "409", "413", "415", "422", "500", "502"),
+                            List.of("authenticated", "idempotency_key"))),
+            Map.entry(
+                    "testWebhook",
+                    new Operation(
+                            "testWebhook",
+                            "POST",
+                            "/webhooks/{webhook_id}/test",
+                            true,
+                            List.of("webhooks:write"),
+                            List.of("application/json"),
+                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
+                            List.of("async_job", "authenticated", "idempotency_key"))),
+            Map.entry(
+                    "unschedulePost",
+                    new Operation(
+                            "unschedulePost",
+                            "POST",
+                            "/posts/{id}/unschedule",
+                            true,
+                            List.of("posts:publish"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "409", "412", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "updateContentTemplate",
+                    new Operation(
+                            "updateContentTemplate",
+                            "PATCH",
+                            "/me/templates/{id}",
+                            true,
+                            List.of("profile:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "412", "413", "415", "422", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "updateGroup",
+                    new Operation(
+                            "updateGroup",
+                            "PATCH",
+                            "/groups/{id}",
+                            true,
+                            List.of("groups:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "412", "413", "415", "422", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "updateMe",
+                    new Operation(
+                            "updateMe",
+                            "PATCH",
+                            "/me",
+                            true,
+                            List.of("profile:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "413", "415", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "updatePersonalToken",
+                    new Operation(
+                            "updatePersonalToken",
+                            "PATCH",
+                            "/personal-tokens/{id}",
+                            true,
+                            List.of("profile:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "updatePostDraft",
+                    new Operation(
+                            "updatePostDraft",
+                            "PATCH",
+                            "/posts/{id}",
+                            true,
+                            List.of("posts:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "updateWebhook",
+                    new Operation(
+                            "updateWebhook",
+                            "PATCH",
+                            "/webhooks/{webhook_id}",
+                            true,
+                            List.of("webhooks:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "500"),
+                            List.of("authenticated", "optimistic_concurrency"))),
+            Map.entry(
+                    "uploadMedia",
+                    new Operation(
+                            "uploadMedia",
+                            "POST",
+                            "/media",
+                            true,
+                            List.of("media:write"),
+                            List.of("multipart/form-data"),
+                            List.of("201", "401", "403", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "multipart_upload"))),
+            Map.entry(
+                    "verifyAccount",
+                    new Operation(
+                            "verifyAccount",
+                            "POST",
+                            "/accounts/{id}/verify",
+                            true,
+                            List.of("accounts:write"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "422", "500", "502"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "verifyEmail",
+                    new Operation(
+                            "verifyEmail",
+                            "POST",
+                            "/auth/email/verify",
+                            false,
+                            List.of(),
+                            List.of("application/json"),
+                            List.of("204", "400", "413", "415", "422", "429", "500", "503"),
+                            List.of())));
+
+    private OperationCatalog() {}
+
+    /** Returns the immutable canonical operation identifiers. */
+    public static Set<String> operationIds() {
+        return OPERATIONS.keySet();
+    }
+
+    /** Returns one canonical operation or throws for an unknown identifier. */
+    public static Operation require(String operationId) {
+        Operation operation = OPERATIONS.get(operationId);
+        if (operation == null) {
+            throw new IllegalArgumentException("Unknown VediSMM operation: " + operationId);
+        }
+        return operation;
+    }
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Callback contracts intentionally accept arbitrary checked I/O and redact/map it at the boundary. -->
+    <Match>
+        <Or>
+            <Class name="ru.vedismm.sdk.TokenProvider"/>
+            <Class name="ru.vedismm.sdk.helper.JobFetcher"/>
+        </Or>
+        <Bug pattern="THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION"/>
+    </Match>
+    <!-- Typed SDK RuntimeExceptions from a job fetcher must retain their exact subtype. -->
+    <Match>
+        <Class name="ru.vedismm.sdk.helper.JobWaiter"/>
+        <Method name="waitFor"/>
+        <Bug pattern="THROWS_METHOD_THROWS_RUNTIMEEXCEPTION"/>
+    </Match>
+    <!-- Facade services are immutable views; catalog maps and nested lists use Map/List.of. -->
+    <Match>
+        <Class name="ru.vedismm.sdk.VediSMM"/>
+        <Or>
+            <Bug pattern="EI_EXPOSE_REP"/>
+            <Bug pattern="MS_EXPOSE_REP"/>
+        </Or>
+    </Match>
+    <!-- Constructors recursively copy collections; streams remain caller-owned by contract. -->
+    <Match>
+        <Or>
+            <Class name="ru.vedismm.sdk.model.ApiResponse"/>
+            <Class name="ru.vedismm.sdk.model.CallOptions"/>
+            <Class name="ru.vedismm.sdk.model.CallOptions$Builder"/>
+        </Or>
+        <Or>
+            <Bug pattern="EI_EXPOSE_REP"/>
+            <Bug pattern="EI_EXPOSE_REP2"/>
+        </Or>
+    </Match>
+    <!-- JsonNode is transient; serialized exceptions retain stable textual diagnostics. -->
+    <Match>
+        <Or>
+            <Class name="ru.vedismm.sdk.error.ApiException"/>
+            <Class name="ru.vedismm.sdk.error.JobFailedException"/>
+        </Or>
+        <Bug pattern="SE_TRANSIENT_FIELD_NOT_RESTORED"/>
+    </Match>
+    <!-- Final generated services have no finalizers; rejecting a null client is safe. -->
+    <Match>
+        <Class name="ru.vedismm.sdk.service.AbstractService"/>
+        <Bug pattern="CT_CONSTRUCTOR_THROW"/>
+    </Match>
+</FindBugsFilter>

@@ -1,0 +1,66 @@
+# Руководство по Java SDK VediSMM
+
+## Жизненный цикл клиента и авторизация
+
+Создавайте один facade `VediSMM` на время жизни приложения и закрывайте его при завершении. Конфигурация по умолчанию создаёт один переиспользуемый JDK `HttpClient` с запретом redirect и ограниченный daemon executor для `CompletableFuture`. Переданный `HttpClient` обязан использовать `HttpClient.Redirect.NEVER`; переданные клиент и executor остаются собственностью вызывающего кода.
+
+`accessToken(...)` принимает фиксированный токен в памяти, а `tokenProvider(...)` получает актуальный токен непосредственно перед защищённым запросом. SDK не пишет credentials на диск и не показывает их в `toString()`.
+
+## Вызовы и отмена async
+
+Для каждой операции доменный сервис имеет синхронный метод и вариант с суффиксом `Async`:
+
+```java
+ApiResponse page = sdk.accounts().listAccounts(CallOptions.empty());
+
+CompletableFuture<ApiResponse> pending = sdk.analytics().getAnalyticsSummaryAsync(
+        CallOptions.builder().query("from", "2026-07-01").query("to", "2026-07-19").build());
+pending.cancel(true); // прерывает задачу SDK и HTTP exchange
+```
+
+Path и query значения кодируются SDK. Предварительно кодировать их не нужно.
+
+## Ошибки
+
+Неуспешный HTTP-ответ не возвращается как обычный результат:
+
+- `ApiException` сохраняет status, стабильный code, detail, validation errors, request ID и `Retry-After`;
+- `RateLimitException` соответствует HTTP 429;
+- `PreconditionFailedException` соответствует HTTP 412;
+- `RedirectException`, `TimeoutException`, `CancelledException`, `TransportException` и `DecodeException` различаются.
+
+Тела ошибок и диагностические preview ограничены и очищаются от секретов.
+
+## Идемпотентность и конкурентные изменения
+
+```java
+CallOptions command = CallOptions.builder()
+        .path("id", 42)
+        .idempotencyKey(Idempotency.newKey())
+        .ifMatch("\"post-v7\"")
+        .jsonBody(Map.of("version", 7))
+        .build();
+ApiResponse job = sdk.jobs().publishPost(command);
+```
+
+При безопасном retry сохраняются тот же ключ и replayable body. Изменяющий запрос без гарантии идемпотентности автоматически не повторяется.
+
+## Cursor-пагинация
+
+`Pager<T>` лениво следует только непрозрачному `next_cursor` из API, обнаруживает циклы cursor и поддерживает `CancellationToken`. Callback загрузки страницы остаётся явным, поэтому приложение самостоятельно выбирает модель ответа.
+
+## Streaming медиа
+
+`bodySupplier(...)` открывает новый upload stream для каждой допустимой попытки. `sink(...)` направляет ответ в принадлежащий вызывающему коду `OutputStream`; SDK пишет в него, но не закрывает. JSON-ответы ограничиваются по размеру и преобразуются в Jackson `JsonNode`.
+
+## Publication jobs
+
+`JobWaiter` имеет конечные timeout и poll interval, поддерживает отмену, возвращает успешное terminal-представление и выбрасывает `JobFailedException` для failed/cancelled job. Фоновый poller не создаётся.
+
+## Webhooks
+
+Передавайте в `WebhookVerifier` точные исходные байты запроса, timestamp и подпись `v1=`. Helper проверяет временное окно, HMAC-SHA256, использует constant-time сравнение и может атомарно защититься от replay через `ReplayStore`. `MemoryReplayStore` потокобезопасен в одном процессе; распределённой системе следует передать общее атомарное хранилище.
+
+## Полный API
+
+Все 83 пользовательские операции и scopes перечислены в [справочнике](api-reference.md).

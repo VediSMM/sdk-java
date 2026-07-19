@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['17', '21', '25']
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+      - uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - run: ./mvnw --batch-mode --no-transfer-progress clean test
+      - run: php scripts/check_docs.php
+      - run: php scripts/check_secrets.php
+
+  quality:
+    name: Quality and consumer artifact
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+      - uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - run: ./mvnw --batch-mode --no-transfer-progress clean verify
+      - run: php scripts/check_artifact.php target/vedismm-sdk-0.1.0.jar
+      - run: ./mvnw --batch-mode --no-transfer-progress -DskipTests install
+      - run: mvn --batch-mode --no-transfer-progress -f examples/quickstart/pom.xml clean compile
+

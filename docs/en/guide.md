@@ -1,0 +1,66 @@
+# VediSMM Java SDK guide
+
+## Client lifetime and authentication
+
+Create one `VediSMM` facade per application lifetime and close it during application shutdown. The default configuration creates one reusable redirect-denying JDK `HttpClient` and a bounded daemon executor used by `CompletableFuture` calls. An injected `HttpClient` must use `HttpClient.Redirect.NEVER`; injected clients and executors remain caller-owned.
+
+Use `accessToken(...)` for a fixed in-memory token or `tokenProvider(...)` to resolve a rotated token immediately before an authenticated request. The SDK never writes credentials to disk or includes them in `toString()`.
+
+## Calls and async cancellation
+
+Each domain service has one synchronous method and one `Async` variant for every operation:
+
+```java
+ApiResponse page = sdk.accounts().listAccounts(CallOptions.empty());
+
+CompletableFuture<ApiResponse> pending = sdk.analytics().getAnalyticsSummaryAsync(
+        CallOptions.builder().query("from", "2026-07-01").query("to", "2026-07-19").build());
+pending.cancel(true); // interrupts the underlying SDK task and HTTP exchange
+```
+
+Path and query values are percent-encoded by the SDK. Do not pre-encode them.
+
+## Errors
+
+Unsuccessful responses never masquerade as normal results:
+
+- `ApiException` preserves status, stable code, detail, validation errors, request ID, and `Retry-After`;
+- `RateLimitException` identifies HTTP 429;
+- `PreconditionFailedException` identifies HTTP 412;
+- `RedirectException`, `TimeoutException`, `CancelledException`, `TransportException`, and `DecodeException` stay distinct.
+
+Error bodies and previews are bounded and redacted.
+
+## Idempotency and optimistic concurrency
+
+```java
+CallOptions command = CallOptions.builder()
+        .path("id", 42)
+        .idempotencyKey(Idempotency.newKey())
+        .ifMatch("\"post-v7\"")
+        .jsonBody(Map.of("version", 7))
+        .build();
+ApiResponse job = sdk.jobs().publishPost(command);
+```
+
+The same idempotency key and replayable body are retained across safe retries. Mutating calls without an idempotency guarantee are not retried.
+
+## Cursor pagination
+
+`Pager<T>` follows only the opaque `next_cursor` received from the API, loads pages lazily, detects cursor loops, and supports a cooperative `CancellationToken`. The page-fetching callback remains explicit so applications choose their response model.
+
+## Streaming media
+
+Use `bodySupplier(...)` to open one fresh upload stream for each eligible retry. Use `sink(...)` to stream a response into a caller-owned `OutputStream`; the SDK writes but does not close that sink. Successful JSON bodies are otherwise bounded and parsed into Jackson `JsonNode`.
+
+## Publication jobs
+
+`JobWaiter` uses a finite timeout and polling interval. It supports cancellation, returns the final succeeded representation, and throws `JobFailedException` for failed/cancelled jobs. It creates no background poller.
+
+## Webhooks
+
+Pass the exact raw request bytes, timestamp header, and `v1=` signature to `WebhookVerifier`. Verification applies timestamp tolerance, HMAC-SHA256, constant-time comparison, and optional atomic replay claiming through `ReplayStore`. `MemoryReplayStore` is concurrency-safe for a single process; distributed applications should provide a shared atomic store.
+
+## Complete API
+
+See the [API reference](api-reference.md) for all 83 user operations and required scopes.
