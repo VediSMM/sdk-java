@@ -6,6 +6,11 @@ Create one `VediSMM` facade per application lifetime and close it during applica
 
 Use `accessToken(...)` for a fixed in-memory token or `tokenProvider(...)` to resolve a rotated token immediately before an authenticated request. The SDK never writes credentials to disk or includes them in `toString()`.
 
+Authenticated calls send the same in-memory credential through both
+`Authorization: Bearer` and VediSMM's `X-API-Token` proxy fallback. The API
+gives `Authorization` priority. Both headers are SDK-managed and must never be
+logged.
+
 ## Calls and async cancellation
 
 Each domain service has one synchronous method and one `Async` variant for every operation:

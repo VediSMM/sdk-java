@@ -6,7 +6,7 @@
 
     <groupId>ru.vedismm</groupId>
     <artifactId>vedismm-sdk</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
     <name>VediSMM Java SDK</name>
     <description>Native Java client for the VediSMM public user API v1</description>
     <url>https://github.com/VediSMM/sdk-java</url>

@@ -48,7 +48,8 @@ import ru.vedismm.sdk.model.CallOptions;
 public final class VediSMMClient implements AutoCloseable {
     private static final Pattern PATH_PARAMETER = Pattern.compile("\\{([^}]+)}");
     private static final Pattern HEADER_NAME = Pattern.compile("^[!#$%&'*+.^_`|~0-9A-Za-z-]+$");
-    private static final Set<String> RESERVED_HEADERS = Set.of("authorization", "host", "content-length");
+    private static final Set<String> RESERVED_HEADERS =
+            Set.of("authorization", "x-api-token", "host", "content-length");
     private static final Set<Integer> RETRY_STATUSES = Set.of(429, 502, 503, 504);
     private static final ObjectMapper JSON = new ObjectMapper();
 
@@ -292,6 +293,7 @@ public final class VediSMMClient implements AutoCloseable {
         });
         if (token != null) {
             result.put("Authorization", List.of("Bearer " + token));
+            result.put("X-API-Token", List.of(token));
         }
         if (nonBlank(options.idempotencyKey())) {
             validateHeaderValue("idempotency key", options.idempotencyKey());

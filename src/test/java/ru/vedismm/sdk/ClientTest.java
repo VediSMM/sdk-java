@@ -45,9 +45,11 @@ final class ClientTest {
     void sendsEncodedRequestWithBearerAndReturnsMetadata() throws Exception {
         AtomicReference<String> requestTarget = new AtomicReference<>();
         AtomicReference<String> authorization = new AtomicReference<>();
+        AtomicReference<String> fallbackToken = new AtomicReference<>();
         server = server(exchange -> {
             requestTarget.set(exchange.getRequestURI().toASCIIString());
             authorization.set(exchange.getRequestHeaders().getFirst("Authorization"));
+            fallbackToken.set(exchange.getRequestHeaders().getFirst("X-API-Token"));
             exchange.getResponseHeaders().add("Content-Type", "application/json");
             exchange.getResponseHeaders().add("Request-Id", "req_java_1");
             exchange.getResponseHeaders().add("ETag", "\"v7\"");
@@ -65,6 +67,7 @@ final class ClientTest {
 
             assertEquals("/accounts/account%20%2F%207?filter=a%20b%2Bc", requestTarget.get());
             assertEquals("Bearer secret-java-token", authorization.get());
+            assertEquals("secret-java-token", fallbackToken.get());
             assertTrue(response.data().path("ok").asBoolean());
             assertEquals("req_java_1", response.requestId());
             assertEquals("\"v7\"", response.etag());
@@ -264,6 +267,13 @@ final class ClientTest {
                             "listAccounts",
                             CallOptions.builder()
                                     .header("Authorization", "Bearer injected")
+                                    .build()));
+            assertThrows(
+                    ConfigurationException.class,
+                    () -> client.call(
+                            "listAccounts",
+                            CallOptions.builder()
+                                    .header("X-API-Token", "injected")
                                     .build()));
         }
     }
