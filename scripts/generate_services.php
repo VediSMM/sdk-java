@@ -26,8 +26,11 @@ $services = [
     'Publication jobs' => ['jobs', 'JobsService'],
     'Calendar' => ['calendar', 'CalendarService'],
     'Analytics' => ['analytics', 'AnalyticsService'],
+    'Tracking links' => ['trackingLinks', 'TrackingLinksService'],
+    'Tracking analytics' => ['trackingAnalytics', 'TrackingAnalyticsService'],
     'Webhooks' => ['webhooks', 'WebhooksService'],
 ];
+$focusedServices = ['Tracking links' => true, 'Tracking analytics' => true];
 
 $grouped = [];
 foreach ($services as $tag => $service) {
@@ -41,8 +44,8 @@ foreach ($manifest['operations'] ?? [] as $operation) {
     $grouped[$tag][] = (string) $operation['operation_id'];
 }
 
-if (array_sum(array_map('count', $grouped)) !== 83) {
-    throw new RuntimeException('Service generator requires exactly 83 operations.');
+if (array_sum(array_map('count', $grouped)) !== 94) {
+    throw new RuntimeException('Service generator requires exactly 94 operations.');
 }
 
 function javaString(string $value): string
@@ -56,6 +59,9 @@ if (!is_dir($serviceDirectory) && !mkdir($serviceDirectory, 0777, true) && !is_d
 }
 
 foreach ($services as $tag => [$key, $className]) {
+    if (isset($focusedServices[$tag])) {
+        continue;
+    }
     $methods = [];
     foreach ($grouped[$tag] as $operationId) {
         $methods[] = sprintf(

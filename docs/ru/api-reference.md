@@ -1,6 +1,6 @@
 # Справочник Java API
 
-Все 83 пользовательские операции доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.
+Все 94 пользовательские операции доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.
 
 ## System
 
@@ -154,6 +154,27 @@
 | `sdk.analytics().getAnalyticsSummary(CallOptions)` | `GET` | `/analytics/summary` | analytics:read |
 | `sdk.analytics().getAnalyticsTimeseries(CallOptions)` | `GET` | `/analytics/timeseries` | analytics:read |
 | `sdk.analytics().listAnalyticsPosts(CallOptions)` | `GET` | `/analytics/posts` | analytics:read |
+
+## Tracking links
+
+| Метод SDK | HTTP | Путь | Scopes |
+| --- | --- | --- | --- |
+| `sdk.trackingLinks().archive(long, CallOptions)` | `POST` | `/tracking-links/{id}/archive` | tracking:write |
+| `sdk.trackingLinks().create(Map<String, ?>, CallOptions)` | `POST` | `/tracking-links` | tracking:write |
+| `sdk.trackingLinks().disable(long, CallOptions)` | `POST` | `/tracking-links/{id}/disable` | tracking:write |
+| `sdk.trackingLinks().get(long, CallOptions)` | `GET` | `/tracking-links/{id}` | tracking:read |
+| `sdk.trackingLinks().list(Map<String, ?>, CallOptions)` | `GET` | `/tracking-links` | tracking:read |
+
+## Tracking analytics
+
+| Метод SDK | HTTP | Путь | Scopes |
+| --- | --- | --- | --- |
+| `sdk.trackingAnalytics().geo(Map<String, ?>, CallOptions)` | `GET` | `/tracking-analytics/geo` | tracking:read |
+| `sdk.trackingAnalytics().summary(Map<String, ?>, CallOptions)` | `GET` | `/tracking-analytics/summary` | tracking:read |
+| `sdk.trackingAnalytics().timeseries(Map<String, ?>, CallOptions)` | `GET` | `/tracking-analytics/timeseries` | tracking:read |
+| `sdk.trackingAnalytics().links(Map<String, ?>, CallOptions)` | `GET` | `/tracking-analytics/links` | tracking:read |
+| `sdk.trackingAnalytics().posts(Map<String, ?>, CallOptions)` | `GET` | `/tracking-analytics/posts` | tracking:read |
+| `sdk.trackingAnalytics().sources(Map<String, ?>, CallOptions)` | `GET` | `/tracking-analytics/sources` | tracking:read |
 
 ## Webhooks
 

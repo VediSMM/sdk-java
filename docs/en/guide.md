@@ -54,6 +54,28 @@ The same idempotency key and replayable body are retained across safe retries. M
 
 `Pager<T>` follows only the opaque `next_cursor` received from the API, loads pages lazily, detects cursor loops, and supports a cooperative `CancellationToken`. The page-fetching callback remains explicit so applications choose their response model.
 
+`trackingLinks().iterate(...)` and the three `trackingAnalytics().iterate*` methods use this same pager with `JsonNode` rows. They preserve the initial filter and call metadata while replacing only the opaque cursor returned by the server.
+
+## Tracking links and analytics
+
+`trackingLinks()` exposes `create`, `list`, `iterate`, `get`, `disable`, and `archive`. Creation requires `CallOptions.idempotencyKey(...)`; disable and archive require `CallOptions.ifMatch(...)`. Missing or malformed required values fail before HTTP I/O. The focused methods preserve unrelated immutable `CallOptions` fields while adding their body, query, or path values.
+
+```java
+ApiResponse created = sdk.trackingLinks().create(
+        new TrackingLinkCreateRequest("https://example.com/article?a=1#part"),
+        CallOptions.idempotencyKey("create-link-1"));
+String etag = created.etag();
+if (etag != null) {
+    sdk.trackingLinks().disable(created.data().path("data").path("id").asLong(), CallOptions.ifMatch(etag));
+}
+```
+
+Destination strings are serialized unchanged. The SDK performs no URL rewriting, shortening, attribution, or destination validation. Links are immutable and no update method exists.
+
+`trackingAnalytics()` exposes `summary`, `timeseries`, `links`, `posts`, `sources`, and `geo`. Filters are canonical query maps containing required `from`/`to` UTC dates and optional `link_id`, `post_id`, `network`, `limit`, and `cursor` fields. Responses remain `ApiResponse` values with bounded Jackson JSON; GeoJSON coordinates and nullable aggregates are therefore represented exactly as server JSON.
+
+For post create/update bodies, use `new PostTrackingRequestOptions(new TrackingSettings(shortenLinks, addSource)).toMap()` as the `options` value. Both booleans are explicit; `TrackingSettings.disabled()` returns `false`/`false`. The SDK never injects tracking options into a post request.
+
 ## Streaming media
 
 Use `bodySupplier(...)` to open one fresh upload stream for each eligible retry. Use `sink(...)` to stream a response into a caller-owned `OutputStream`; the SDK writes but does not close that sink. Successful JSON bodies are otherwise bounded and parsed into Jackson `JsonNode`.
@@ -68,4 +90,4 @@ Pass the exact raw request bytes, timestamp header, and `v1=` signature to `Webh
 
 ## Complete API
 
-See the [API reference](api-reference.md) for all 83 user operations and required scopes.
+See the [API reference](api-reference.md) for all 94 user operations and required scopes.

@@ -18,6 +18,8 @@ import ru.vedismm.sdk.service.PreferencesService;
 import ru.vedismm.sdk.service.ProfileService;
 import ru.vedismm.sdk.service.SessionsService;
 import ru.vedismm.sdk.service.SystemService;
+import ru.vedismm.sdk.service.TrackingAnalyticsService;
+import ru.vedismm.sdk.service.TrackingLinksService;
 import ru.vedismm.sdk.service.WebhooksService;
 
 /** Native domain facade for every VediSMM public user API operation. */
@@ -114,6 +116,23 @@ public final class VediSMM implements AutoCloseable {
                             "getAnalyticsTimeseries",
                             "listAnalyticsPosts")),
             Map.entry(
+                    "trackingLinks",
+                    List.of(
+                            "archiveTrackingLink",
+                            "createTrackingLink",
+                            "disableTrackingLink",
+                            "getTrackingLink",
+                            "listTrackingLinks")),
+            Map.entry(
+                    "trackingAnalytics",
+                    List.of(
+                            "getTrackingAnalyticsGeo",
+                            "getTrackingAnalyticsSummary",
+                            "getTrackingAnalyticsTimeseries",
+                            "listTrackingAnalyticsLinks",
+                            "listTrackingAnalyticsPosts",
+                            "listTrackingAnalyticsSources")),
+            Map.entry(
                     "webhooks",
                     List.of(
                             "createWebhook",
@@ -143,6 +162,8 @@ public final class VediSMM implements AutoCloseable {
             Map.entry("jobs", JobsService.class),
             Map.entry("calendar", CalendarService.class),
             Map.entry("analytics", AnalyticsService.class),
+            Map.entry("trackingLinks", TrackingLinksService.class),
+            Map.entry("trackingAnalytics", TrackingAnalyticsService.class),
             Map.entry("webhooks", WebhooksService.class));
 
     private final VediSMMClient client;
@@ -162,6 +183,8 @@ public final class VediSMM implements AutoCloseable {
     private final JobsService jobs;
     private final CalendarService calendar;
     private final AnalyticsService analytics;
+    private final TrackingLinksService trackingLinks;
+    private final TrackingAnalyticsService trackingAnalytics;
     private final WebhooksService webhooks;
 
     public VediSMM() {
@@ -190,6 +213,8 @@ public final class VediSMM implements AutoCloseable {
         this.jobs = new JobsService(client);
         this.calendar = new CalendarService(client);
         this.analytics = new AnalyticsService(client);
+        this.trackingLinks = new TrackingLinksService(client);
+        this.trackingAnalytics = new TrackingAnalyticsService(client);
         this.webhooks = new WebhooksService(client);
     }
 
@@ -259,6 +284,14 @@ public final class VediSMM implements AutoCloseable {
 
     public AnalyticsService analytics() {
         return analytics;
+    }
+
+    public TrackingLinksService trackingLinks() {
+        return trackingLinks;
+    }
+
+    public TrackingAnalyticsService trackingAnalytics() {
+        return trackingAnalytics;
     }
 
     public WebhooksService webhooks() {

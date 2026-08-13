@@ -1,6 +1,6 @@
 # VediSMM Java SDK
 
-Native Java 17+ client for all 83 operations of the VediSMM public user API v1. The SDK provides reusable secure HTTP transport, synchronous and `CompletableFuture` calls, typed exceptions, lazy cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
+Native Java 17+ client for all 94 operations of the VediSMM public user API v1. The SDK provides reusable secure HTTP transport, synchronous and `CompletableFuture` calls, typed exceptions, lazy cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
 
 [Русская документация](README.ru.md) · [English guide](docs/en/guide.md) · [API reference](docs/en/api-reference.md) · [VediSMM API docs](https://vedismm.ru/docs/api)
 
@@ -36,6 +36,7 @@ import ru.vedismm.sdk.ClientConfig;
 import ru.vedismm.sdk.VediSMM;
 import ru.vedismm.sdk.model.ApiResponse;
 import ru.vedismm.sdk.model.CallOptions;
+import java.util.Map;
 
 try (VediSMM sdk = new VediSMM(ClientConfig.builder()
         .accessToken(System.getenv("VEDISMM_ACCESS_TOKEN"))
@@ -46,6 +47,18 @@ try (VediSMM sdk = new VediSMM(ClientConfig.builder()
 ```
 
 One `VediSMM` instance should be reused. It owns one safe `HttpClient` and, by default, one bounded async executor. Closing the facade releases only SDK-owned resources. Caller-injected clients and executors are never disposed by the SDK.
+
+The facade includes focused `trackingLinks()` and `trackingAnalytics()` services:
+
+```java
+ApiResponse created = sdk.trackingLinks().create(
+        Map.of("destination_url", "https://example.com/article?a=1#part"),
+        CallOptions.idempotencyKey("create-link-1"));
+ApiResponse summary = sdk.trackingAnalytics().summary(
+        Map.of("from", "2026-08-01", "to", "2026-08-13"));
+```
+
+Destinations stay strings and are sent unchanged. Validation, shortening, attribution, and redirects remain server-owned. There is intentionally no destination-update method; create a new tracking link for a different destination.
 
 ## Safety defaults
 
@@ -58,11 +71,11 @@ One `VediSMM` instance should be reused. It owns one safe `HttpClient` and, by d
 - downloads and supplied request bodies can stream;
 - webhook signatures are checked over exact raw bytes with constant-time comparison and optional atomic replay protection.
 
-See the [guide](docs/en/guide.md) for errors, async cancellation, pagination, media, jobs, and webhook examples.
+See the [guide](docs/en/guide.md) for tracking settings, analytics, errors, async cancellation, pagination, media, jobs, and webhook examples.
 
 ## Contract
 
-- API contract: `1.0.0`
-- Contract SHA-256: `0318da9e05a622860cb2cf154c6bca50e931349b3e7a8df54d76173ad961c521`
-- User operations: `83/83`
+- API contract: `1.1.0`
+- Contract SHA-256: `08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a`
+- User operations: `94/94`
 - License: MIT

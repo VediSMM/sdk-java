@@ -26,7 +26,22 @@ $services = [
     'Publication jobs' => ['jobs', 'Publication jobs'],
     'Calendar' => ['calendar', 'Calendar'],
     'Analytics' => ['analytics', 'Analytics'],
+    'Tracking links' => ['trackingLinks', 'Tracking links'],
+    'Tracking analytics' => ['trackingAnalytics', 'Tracking analytics'],
     'Webhooks' => ['webhooks', 'Webhooks'],
+];
+$focusedMethods = [
+    'archiveTrackingLink' => ['archive', 'long, CallOptions'],
+    'createTrackingLink' => ['create', 'Map<String, ?>, CallOptions'],
+    'disableTrackingLink' => ['disable', 'long, CallOptions'],
+    'getTrackingLink' => ['get', 'long, CallOptions'],
+    'listTrackingLinks' => ['list', 'Map<String, ?>, CallOptions'],
+    'getTrackingAnalyticsGeo' => ['geo', 'Map<String, ?>, CallOptions'],
+    'getTrackingAnalyticsSummary' => ['summary', 'Map<String, ?>, CallOptions'],
+    'getTrackingAnalyticsTimeseries' => ['timeseries', 'Map<String, ?>, CallOptions'],
+    'listTrackingAnalyticsLinks' => ['links', 'Map<String, ?>, CallOptions'],
+    'listTrackingAnalyticsPosts' => ['posts', 'Map<String, ?>, CallOptions'],
+    'listTrackingAnalyticsSources' => ['sources', 'Map<String, ?>, CallOptions'],
 ];
 
 $grouped = [];
@@ -36,16 +51,16 @@ foreach ($services as $tag => $service) {
 foreach ($manifest['operations'] ?? [] as $operation) {
     $grouped[(string) $operation['tag']][] = $operation;
 }
-if (array_sum(array_map('count', $grouped)) !== 83) {
-    throw new RuntimeException('API reference requires exactly 83 operations.');
+if (array_sum(array_map('count', $grouped)) !== 94) {
+    throw new RuntimeException('API reference requires exactly 94 operations.');
 }
 
-function renderReference(array $services, array $grouped, bool $russian): string
+function renderReference(array $services, array $grouped, array $focusedMethods, bool $russian): string
 {
     $title = $russian ? '# Справочник Java API' : '# Java API reference';
     $intro = $russian
-        ? 'Все 83 пользовательские операции доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.'
-        : 'All 83 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.';
+        ? 'Все 94 пользовательские операции доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.'
+        : 'All 94 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.';
     $result = $title . "\n\n" . $intro . "\n\n";
     foreach ($services as $tag => [$key, $englishTitle]) {
         $heading = $russian ? $tag : $englishTitle;
@@ -55,10 +70,13 @@ function renderReference(array $services, array $grouped, bool $russian): string
             : "| SDK method | HTTP | Path | Scopes |\n| --- | --- | --- | --- |\n";
         foreach ($grouped[$tag] as $operation) {
             $scopes = ($operation['scopes'] ?? []) === [] ? '—' : implode(', ', $operation['scopes']);
+            $operationId = (string) $operation['operation_id'];
+            [$method, $parameters] = $focusedMethods[$operationId] ?? [$operationId, 'CallOptions'];
             $result .= sprintf(
-                '| `sdk.%s().%s(CallOptions)` | `%s` | `%s` | %s |' . "\n",
+                '| `sdk.%s().%s(%s)` | `%s` | `%s` | %s |' . "\n",
                 $key,
-                $operation['operation_id'],
+                $method,
+                $parameters,
                 strtoupper((string) $operation['method']),
                 $operation['path'],
                 $scopes,
@@ -70,8 +88,8 @@ function renderReference(array $services, array $grouped, bool $russian): string
 }
 
 $targets = [
-    $root . '/docs/en/api-reference.md' => renderReference($services, $grouped, false),
-    $root . '/docs/ru/api-reference.md' => renderReference($services, $grouped, true),
+    $root . '/docs/en/api-reference.md' => renderReference($services, $grouped, $focusedMethods, false),
+    $root . '/docs/ru/api-reference.md' => renderReference($services, $grouped, $focusedMethods, true),
 ];
 foreach ($targets as $path => $contents) {
     $directory = dirname($path);

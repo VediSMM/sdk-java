@@ -1,6 +1,6 @@
 # Java SDK VediSMM
 
-Нативный клиент Java 17+ для всех 83 операций публичного пользовательского API VediSMM v1. SDK содержит переиспользуемый безопасный HTTP transport, синхронные и `CompletableFuture`-вызовы, типизированные исключения, ленивую cursor-пагинацию, конечное ожидание jobs, streaming, helper идемпотентности и проверку webhook по исходным байтам. Административных методов нет.
+Нативный клиент Java 17+ для всех 94 операций публичного пользовательского API VediSMM v1. SDK содержит переиспользуемый безопасный HTTP transport, синхронные и `CompletableFuture`-вызовы, типизированные исключения, ленивую cursor-пагинацию, конечное ожидание jobs, streaming, helper идемпотентности и проверку webhook по исходным байтам. Административных методов нет.
 
 [English README](README.md) · [Руководство](docs/ru/guide.md) · [Справочник API](docs/ru/api-reference.md) · [Документация VediSMM API](https://vedismm.ru/docs/api)
 
@@ -42,6 +42,18 @@ try (VediSMM sdk = new VediSMM(ClientConfig.builder()
 
 Один экземпляр `VediSMM` следует переиспользовать. Он владеет одним безопасным `HttpClient` и ограниченным async executor. При закрытии освобождаются только ресурсы, созданные самим SDK; переданные пользователем клиент и executor SDK не закрывает.
 
+Facade содержит специализированные сервисы `trackingLinks()` и `trackingAnalytics()`:
+
+```java
+ApiResponse created = sdk.trackingLinks().create(
+        Map.of("destination_url", "https://example.com/article?a=1#part"),
+        CallOptions.idempotencyKey("create-link-1"));
+ApiResponse summary = sdk.trackingAnalytics().summary(
+        Map.of("from", "2026-08-01", "to", "2026-08-13"));
+```
+
+Destination остаётся строкой и передаётся без изменений. Валидация, сокращение, атрибуция и redirect принадлежат серверу. Метода изменения destination намеренно нет: для другого адреса создайте новую tracking link.
+
 ## Безопасность по умолчанию
 
 - production URL: `https://vedismm.ru/api/v1`;
@@ -53,11 +65,11 @@ try (VediSMM sdk = new VediSMM(ClientConfig.builder()
 - загрузка и скачивание поддерживают streaming;
 - webhook проверяется по точным исходным байтам с constant-time сравнением и опциональной атомарной replay-защитой.
 
-Подробные примеры ошибок, отмены, пагинации, медиа, jobs и webhook находятся в [руководстве](docs/ru/guide.md).
+Tracking settings, аналитика, ошибки, отмена, пагинация, медиа, jobs и webhook описаны в [руководстве](docs/ru/guide.md).
 
 ## Контракт
 
-- Версия API-контракта: `1.0.0`
-- SHA-256 контракта: `0318da9e05a622860cb2cf154c6bca50e931349b3e7a8df54d76173ad961c521`
-- Пользовательские операции: `83/83`
+- Версия API-контракта: `1.1.0`
+- SHA-256 контракта: `08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a`
+- Пользовательские операции: `94/94`
 - Лицензия: MIT

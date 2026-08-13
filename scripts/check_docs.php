@@ -37,6 +37,19 @@ $manifest = json_decode(
 $english = (string) file_get_contents($root . '/docs/en/api-reference.md');
 $russian = (string) file_get_contents($root . '/docs/ru/api-reference.md');
 $seen = [];
+$focusedMethods = [
+    'archiveTrackingLink' => 'archive',
+    'createTrackingLink' => 'create',
+    'disableTrackingLink' => 'disable',
+    'getTrackingLink' => 'get',
+    'listTrackingLinks' => 'list',
+    'getTrackingAnalyticsGeo' => 'geo',
+    'getTrackingAnalyticsSummary' => 'summary',
+    'getTrackingAnalyticsTimeseries' => 'timeseries',
+    'listTrackingAnalyticsLinks' => 'links',
+    'listTrackingAnalyticsPosts' => 'posts',
+    'listTrackingAnalyticsSources' => 'sources',
+];
 foreach ($manifest['operations'] ?? [] as $operation) {
     $id = (string) ($operation['operation_id'] ?? '');
     if ($id === '' || isset($seen[$id])) {
@@ -44,15 +57,15 @@ foreach ($manifest['operations'] ?? [] as $operation) {
         exit(1);
     }
     $seen[$id] = true;
-    $needle = '.' . $id . '(CallOptions)`';
+    $needle = '.' . ($focusedMethods[$id] ?? $id) . '(';
     if (!str_contains($english, $needle) || !str_contains($russian, $needle)) {
         fwrite(STDERR, sprintf("Missing API reference entry: %s\n", $id));
         exit(1);
     }
 }
-if (count($seen) !== 83) {
-    fwrite(STDERR, sprintf("Documentation coverage must be 83/83, got %d\n", count($seen)));
+if (count($seen) !== 94) {
+    fwrite(STDERR, sprintf("Documentation coverage must be 94/94, got %d\n", count($seen)));
     exit(1);
 }
 
-fwrite(STDOUT, "Documentation covers all 83 operations in English and Russian.\n");
+fwrite(STDOUT, "Documentation covers all 94 operations in English and Russian.\n");

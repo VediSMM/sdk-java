@@ -9,8 +9,8 @@ $manifest = json_decode(
     flags: JSON_THROW_ON_ERROR,
 );
 
-if (($manifest['operation_count'] ?? null) !== 83 || !is_array($manifest['operations'] ?? null)) {
-    throw new RuntimeException('Canonical SDK manifest must contain exactly 83 operations.');
+if (($manifest['operation_count'] ?? null) !== 94 || !is_array($manifest['operations'] ?? null)) {
+    throw new RuntimeException('Canonical SDK manifest must contain exactly 94 operations.');
 }
 
 /** @param list<string> $values */
@@ -59,7 +59,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Canonical immutable user-operation catalog for VediSMM API contract 1.0.0. */
+/** Canonical immutable user-operation catalog for VediSMM API contract 1.1.0. */
 public final class OperationCatalog {
     private static final Map<String, Operation> OPERATIONS = Map.ofEntries(
 %s

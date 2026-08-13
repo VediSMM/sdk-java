@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /** Immutable options for one canonical VediSMM operation. */
 public final class CallOptions {
@@ -49,6 +50,33 @@ public final class CallOptions {
 
     public static Builder builder() {
         return new Builder();
+    }
+
+    /** Creates options carrying the required idempotency key for one replay-safe request. */
+    public static CallOptions idempotencyKey(String value) {
+        return builder().idempotencyKey(value).build();
+    }
+
+    /** Creates options carrying the strong ETag required by a conditional mutation. */
+    public static CallOptions ifMatch(String value) {
+        return builder().ifMatch(value).build();
+    }
+
+    /** Returns a copy with the supplied path value replacing any value with the same name. */
+    public CallOptions withPath(String name, Object value) {
+        return new Builder(this).path(name, value).build();
+    }
+
+    /** Returns a copy with supplied query values replacing values with the same names. */
+    public CallOptions withQuery(Map<String, ?> values) {
+        Builder copy = new Builder(this);
+        Objects.requireNonNull(values, "query values").forEach(copy::replaceQuery);
+        return copy.build();
+    }
+
+    /** Returns a copy whose request body is the supplied JSON value. */
+    public CallOptions withJsonBody(Object value) {
+        return new Builder(this).replaceJsonBody(value).build();
     }
 
     public Map<String, String> path() {
@@ -117,6 +145,20 @@ public final class CallOptions {
 
         private Builder() {}
 
+        private Builder(CallOptions source) {
+            path.putAll(source.path);
+            source.query.forEach((name, values) -> query.put(name, new ArrayList<>(values)));
+            source.headers.forEach((name, values) -> headers.put(name, new ArrayList<>(values)));
+            jsonBody = source.jsonBody;
+            rawBody = source.rawBody == null ? null : Arrays.copyOf(source.rawBody, source.rawBody.length);
+            bodySupplier = source.bodySupplier;
+            contentType = source.contentType;
+            idempotencyKey = source.idempotencyKey;
+            ifMatch = source.ifMatch;
+            timeout = source.timeout;
+            sink = source.sink;
+        }
+
         public Builder path(String name, Object value) {
             path.put(name, String.valueOf(value));
             return this;
@@ -177,6 +219,26 @@ public final class CallOptions {
 
         public CallOptions build() {
             return new CallOptions(this);
+        }
+
+        private void replaceQuery(String name, Object value) {
+            Objects.requireNonNull(name, "query name");
+            Objects.requireNonNull(value, "query value");
+            if (value instanceof Iterable<?> values) {
+                List<String> strings = new ArrayList<>();
+                values.forEach(item -> strings.add(String.valueOf(item)));
+                query.put(name, strings);
+                return;
+            }
+            query.put(name, new ArrayList<>(List.of(String.valueOf(value))));
+        }
+
+        private Builder replaceJsonBody(Object value) {
+            jsonBody = Objects.requireNonNull(value, "JSON body");
+            rawBody = null;
+            bodySupplier = null;
+            contentType = null;
+            return this;
         }
     }
 }

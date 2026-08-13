@@ -53,6 +53,28 @@ ApiResponse job = sdk.jobs().publishPost(command);
 
 `Pager<T>` лениво следует только непрозрачному `next_cursor` из API, обнаруживает циклы cursor и поддерживает `CancellationToken`. Callback загрузки страницы остаётся явным, поэтому приложение самостоятельно выбирает модель ответа.
 
+`trackingLinks().iterate(...)` и три метода `trackingAnalytics().iterate*` используют тот же pager со строками `JsonNode`. Они сохраняют исходный фильтр и call metadata, заменяя только непрозрачный cursor из ответа сервера.
+
+## Tracking links и аналитика
+
+`trackingLinks()` предоставляет `create`, `list`, `iterate`, `get`, `disable` и `archive`. Для создания обязателен `CallOptions.idempotencyKey(...)`, для disable/archive — `CallOptions.ifMatch(...)`. Отсутствующее или некорректное обязательное значение отклоняется до HTTP I/O. Специализированные методы сохраняют остальные immutable-поля `CallOptions`, добавляя только своё body, query или path.
+
+```java
+ApiResponse created = sdk.trackingLinks().create(
+        new TrackingLinkCreateRequest("https://example.com/article?a=1#part"),
+        CallOptions.idempotencyKey("create-link-1"));
+String etag = created.etag();
+if (etag != null) {
+    sdk.trackingLinks().disable(created.data().path("data").path("id").asLong(), CallOptions.ifMatch(etag));
+}
+```
+
+Destination-строка сериализуется без изменений. SDK не выполняет URL rewriting, сокращение, атрибуцию или валидацию destination. Ссылки неизменяемы, метода update нет.
+
+`trackingAnalytics()` предоставляет `summary`, `timeseries`, `links`, `posts`, `sources` и `geo`. Фильтр — canonical query map с обязательными UTC-датами `from`/`to` и необязательными `link_id`, `post_id`, `network`, `limit`, `cursor`. Ответ остаётся ограниченным по размеру `ApiResponse` с Jackson JSON, поэтому GeoJSON coordinates и nullable aggregates представлены без потерь в серверной форме.
+
+В post create/update передавайте `new PostTrackingRequestOptions(new TrackingSettings(shortenLinks, addSource)).toMap()` как значение `options`. Оба boolean явные; `TrackingSettings.disabled()` возвращает `false`/`false`. SDK не добавляет tracking options в post самостоятельно.
+
 ## Streaming медиа
 
 `bodySupplier(...)` открывает новый upload stream для каждой допустимой попытки. `sink(...)` направляет ответ в принадлежащий вызывающему коду `OutputStream`; SDK пишет в него, но не закрывает. JSON-ответы ограничиваются по размеру и преобразуются в Jackson `JsonNode`.
@@ -67,4 +89,4 @@ ApiResponse job = sdk.jobs().publishPost(command);
 
 ## Полный API
 
-Все 83 пользовательские операции и scopes перечислены в [справочнике](api-reference.md).
+Все 94 пользовательские операции и scopes перечислены в [справочнике](api-reference.md).

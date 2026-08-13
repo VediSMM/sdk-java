@@ -2,6 +2,14 @@
 
 All notable changes follow Semantic Versioning.
 
+## Unreleased
+
+- Added immutable tracking-link create/list/get/disable/archive services and lazy cursor iteration; destination update remains intentionally absent.
+- Added all six tracking-analytics endpoints and lazy pagers for link, post, and source rows.
+- Added focused `CallOptions` factories and immutable composition that enforce required idempotency/precondition headers before I/O without dropping unrelated fields.
+- Added canonical `TrackingSettings`, `PostTrackingRequestOptions`, and typed link-create request maps without client-side URL rewriting or injected defaults.
+- Synchronized the generated catalog with API contract 1.1.0: 94 operations and the generic ETag/service-unavailable capabilities.
+
 ## 0.1.1 - 2026-07-20
 
 - Send authenticated credentials through both `Authorization: Bearer` and the API's `X-API-Token` proxy fallback.

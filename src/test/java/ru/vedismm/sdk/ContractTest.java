@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
@@ -17,11 +18,11 @@ final class ContractTest {
     @Test
     void catalogExactlyMatchesCanonicalUserOperations() throws Exception {
         JsonNode manifest = JSON.readTree(Files.readAllBytes(Path.of("contract/sdk-operations.json")));
-        assertEquals("1.0.0", manifest.path("contract_version").asText());
+        assertEquals("1.1.0", manifest.path("contract_version").asText());
         assertEquals(
-                "0318da9e05a622860cb2cf154c6bca50e931349b3e7a8df54d76173ad961c521",
+                "08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a",
                 manifest.path("contract_sha256").asText());
-        assertEquals(83, manifest.path("operation_count").asInt());
+        assertEquals(94, manifest.path("operation_count").asInt());
 
         Set<String> expected = new HashSet<>();
         for (JsonNode operation : manifest.path("operations")) {
@@ -32,7 +33,35 @@ final class ContractTest {
             expected.add(operationId);
         }
 
-        assertEquals(83, expected.size());
+        assertEquals(94, expected.size());
         assertEquals(expected, OperationCatalog.operationIds());
+    }
+
+    @Test
+    void trackingOperationsRetainProtocolDerivedCapabilities() throws Exception {
+        JsonNode manifest = JSON.readTree(Files.readAllBytes(Path.of("contract/sdk-operations.json")));
+        Map<String, JsonNode> operations = new java.util.HashMap<>();
+        manifest.path("operations")
+                .forEach(operation ->
+                        operations.put(operation.path("operation_id").asText(), operation));
+
+        assertEquals(
+                Set.of("tracking:write"),
+                values(operations.get("createTrackingLink").path("scopes")));
+        assertEquals(
+                Set.of("authenticated", "etag_response", "idempotency_key", "service_unavailable"),
+                values(operations.get("createTrackingLink").path("capabilities")));
+        assertEquals(
+                Set.of("authenticated", "etag_response", "optimistic_concurrency", "service_unavailable"),
+                values(operations.get("disableTrackingLink").path("capabilities")));
+        assertEquals(
+                Set.of("authenticated", "cursor_pagination", "service_unavailable"),
+                values(operations.get("listTrackingAnalyticsLinks").path("capabilities")));
+    }
+
+    private static Set<String> values(JsonNode array) {
+        Set<String> result = new HashSet<>();
+        array.forEach(value -> result.add(value.asText()));
+        return result;
     }
 }
