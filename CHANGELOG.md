@@ -2,7 +2,7 @@
 
 All notable changes follow Semantic Versioning.
 
-## Unreleased
+## 0.2.0 - 2026-08-15
 
 - Added immutable tracking-link create/list/get/disable/archive services and lazy cursor iteration; destination update remains intentionally absent.
 - Added all six tracking-analytics endpoints and lazy pagers for link, post, and source rows.
