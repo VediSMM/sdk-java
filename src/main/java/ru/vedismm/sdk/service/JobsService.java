@@ -101,6 +101,27 @@ public final class JobsService extends AbstractService {
     }
 
     /**
+     * Calls the canonical recoverPostTarget operation synchronously.
+     *
+     * @param options encoded path, query, headers, body, and call metadata
+     * @return the successful response and transport metadata
+     */
+    @ApiOperation("recoverPostTarget")
+    public ApiResponse recoverPostTarget(CallOptions options) {
+        return call("recoverPostTarget", options);
+    }
+
+    /**
+     * Calls the canonical recoverPostTarget operation asynchronously.
+     *
+     * @param options encoded path, query, headers, body, and call metadata
+     * @return a cancellable future for the successful response
+     */
+    public CompletableFuture<ApiResponse> recoverPostTargetAsync(CallOptions options) {
+        return callAsync("recoverPostTarget", options);
+    }
+
+    /**
      * Calls the canonical retryPostTargets operation synchronously.
      *
      * @param options encoded path, query, headers, body, and call metadata

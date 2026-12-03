@@ -17,12 +17,17 @@ final class ContractTest {
 
     @Test
     void catalogExactlyMatchesCanonicalUserOperations() throws Exception {
+        for (String id : java.util.List.of(
+                "getCalendarReadiness", "previewCalendarImport", "commitCalendarImport", "recoverPostTarget")) {
+            org.junit.jupiter.api.Assertions.assertTrue(
+                    OperationCatalog.operationIds().contains(id), id);
+        }
         JsonNode manifest = JSON.readTree(Files.readAllBytes(Path.of("contract/sdk-operations.json")));
-        assertEquals("1.1.0", manifest.path("contract_version").asText());
+        assertEquals("1.5.0", manifest.path("contract_version").asText());
         assertEquals(
-                "08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a",
+                "c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53",
                 manifest.path("contract_sha256").asText());
-        assertEquals(94, manifest.path("operation_count").asInt());
+        assertEquals(108, manifest.path("operation_count").asInt());
 
         Set<String> expected = new HashSet<>();
         for (JsonNode operation : manifest.path("operations")) {
@@ -33,7 +38,7 @@ final class ContractTest {
             expected.add(operationId);
         }
 
-        assertEquals(94, expected.size());
+        assertEquals(108, expected.size());
         assertEquals(expected, OperationCatalog.operationIds());
     }
 

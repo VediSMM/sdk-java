@@ -40,6 +40,6 @@ jobs:
           java-version: '25'
           cache: maven
       - run: ./mvnw --batch-mode --no-transfer-progress clean verify
-      - run: php scripts/check_artifact.php target/vedismm-sdk-0.2.0.jar
+      - run: php scripts/check_artifact.php target/vedismm-sdk-0.3.0.jar
       - run: ./mvnw --batch-mode --no-transfer-progress -DskipTests install
       - run: mvn --batch-mode --no-transfer-progress -f examples/quickstart/pom.xml clean compile

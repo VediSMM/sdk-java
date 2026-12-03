@@ -1,6 +1,6 @@
 # Java SDK VediSMM
 
-Нативный клиент Java 17+ для всех 94 операций публичного пользовательского API VediSMM v1. SDK содержит переиспользуемый безопасный HTTP transport, синхронные и `CompletableFuture`-вызовы, типизированные исключения, ленивую cursor-пагинацию, конечное ожидание jobs, streaming, helper идемпотентности и проверку webhook по исходным байтам. Административных методов нет.
+Нативный клиент Java 17+ для всех 108 операций публичного пользовательского API VediSMM v1. SDK содержит переиспользуемый безопасный HTTP transport, синхронные и `CompletableFuture`-вызовы, типизированные исключения, ленивую cursor-пагинацию, конечное ожидание jobs, streaming, helper идемпотентности и проверку webhook по исходным байтам. Административных методов нет.
 
 [English README](README.md) · [Руководство](docs/ru/guide.md) · [Справочник API](docs/ru/api-reference.md) · [Документация VediSMM API](https://vedismm.ru/docs/api)
 
@@ -14,7 +14,7 @@
 До настройки trusted publishing в Maven Central соберите точный тег в локальный Maven-репозиторий:
 
 ```bash
-git clone --branch v0.2.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.3.0 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ cd sdk-java
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 
@@ -69,7 +69,7 @@ Tracking settings, аналитика, ошибки, отмена, пагина�
 
 ## Контракт
 
-- Версия API-контракта: `1.1.0`
-- SHA-256 контракта: `08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a`
-- Пользовательские операции: `94/94`
+- Версия API-контракта: `1.5.0`
+- SHA-256 контракта: `c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53`
+- Пользовательские операции: `108/108`
 - Лицензия: MIT

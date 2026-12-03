@@ -1,6 +1,6 @@
 # VediSMM Java SDK
 
-Native Java 17+ client for all 94 operations of the VediSMM public user API v1. The SDK provides reusable secure HTTP transport, synchronous and `CompletableFuture` calls, typed exceptions, lazy cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
+Native Java 17+ client for all 108 operations of the VediSMM public user API v1. The SDK provides reusable secure HTTP transport, synchronous and `CompletableFuture` calls, typed exceptions, lazy cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
 
 [Русская документация](README.ru.md) · [English guide](docs/en/guide.md) · [API reference](docs/en/api-reference.md) · [VediSMM API docs](https://vedismm.ru/docs/api)
 
@@ -14,7 +14,7 @@ Native Java 17+ client for all 94 operations of the VediSMM public user API v1. 
 Until Maven Central trusted publishing is configured, build the exact immutable source tag into your local Maven repository:
 
 ```bash
-git clone --branch v0.2.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.3.0 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ Then add the native package:
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 
@@ -75,7 +75,7 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, errors, asyn
 
 ## Contract
 
-- API contract: `1.1.0`
-- Contract SHA-256: `08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a`
-- User operations: `94/94`
+- API contract: `1.5.0`
+- Contract SHA-256: `c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53`
+- User operations: `108/108`
 - License: MIT

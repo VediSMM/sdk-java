@@ -63,9 +63,9 @@ foreach ($manifest['operations'] ?? [] as $operation) {
         exit(1);
     }
 }
-if (count($seen) !== 94) {
-    fwrite(STDERR, sprintf("Documentation coverage must be 94/94, got %d\n", count($seen)));
+if (count($seen) !== 108) {
+    fwrite(STDERR, sprintf("Documentation coverage must be 108/108, got %d\n", count($seen)));
     exit(1);
 }
 
-fwrite(STDOUT, "Documentation covers all 94 operations in English and Russian.\n");
+fwrite(STDOUT, "Documentation covers all 108 operations in English and Russian.\n");

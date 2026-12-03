@@ -13,9 +13,11 @@ import ru.vedismm.sdk.service.JobsService;
 import ru.vedismm.sdk.service.MediaService;
 import ru.vedismm.sdk.service.NetworksService;
 import ru.vedismm.sdk.service.PersonalTokensService;
+import ru.vedismm.sdk.service.PluginPublicationsService;
 import ru.vedismm.sdk.service.PostsService;
 import ru.vedismm.sdk.service.PreferencesService;
 import ru.vedismm.sdk.service.ProfileService;
+import ru.vedismm.sdk.service.ProjectsService;
 import ru.vedismm.sdk.service.SessionsService;
 import ru.vedismm.sdk.service.SystemService;
 import ru.vedismm.sdk.service.TrackingAnalyticsService;
@@ -105,8 +107,31 @@ public final class VediSMM implements AutoCloseable {
                             "getPublicationJob",
                             "listPublicationJobs",
                             "publishPost",
+                            "recoverPostTarget",
                             "retryPostTargets")),
-            Map.entry("calendar", List.of("listCalendarEvents")),
+            Map.entry(
+                    "calendar",
+                    List.of(
+                            "commitCalendarImport",
+                            "getCalendarReadiness",
+                            "listCalendarEvents",
+                            "previewCalendarImport")),
+            Map.entry(
+                    "projects",
+                    List.of(
+                            "archiveProject",
+                            "attachProjectAsset",
+                            "createProject",
+                            "getProject",
+                            "listProjects",
+                            "updateProject")),
+            Map.entry(
+                    "pluginPublications",
+                    List.of(
+                            "createPluginPublicationDraft",
+                            "preflightPluginPublication",
+                            "publishPluginPublication",
+                            "schedulePluginPublication")),
             Map.entry(
                     "analytics",
                     List.of(
@@ -161,6 +186,8 @@ public final class VediSMM implements AutoCloseable {
             Map.entry("posts", PostsService.class),
             Map.entry("jobs", JobsService.class),
             Map.entry("calendar", CalendarService.class),
+            Map.entry("projects", ProjectsService.class),
+            Map.entry("pluginPublications", PluginPublicationsService.class),
             Map.entry("analytics", AnalyticsService.class),
             Map.entry("trackingLinks", TrackingLinksService.class),
             Map.entry("trackingAnalytics", TrackingAnalyticsService.class),
@@ -182,6 +209,8 @@ public final class VediSMM implements AutoCloseable {
     private final PostsService posts;
     private final JobsService jobs;
     private final CalendarService calendar;
+    private final ProjectsService projects;
+    private final PluginPublicationsService pluginPublications;
     private final AnalyticsService analytics;
     private final TrackingLinksService trackingLinks;
     private final TrackingAnalyticsService trackingAnalytics;
@@ -212,6 +241,8 @@ public final class VediSMM implements AutoCloseable {
         this.posts = new PostsService(client);
         this.jobs = new JobsService(client);
         this.calendar = new CalendarService(client);
+        this.projects = new ProjectsService(client);
+        this.pluginPublications = new PluginPublicationsService(client);
         this.analytics = new AnalyticsService(client);
         this.trackingLinks = new TrackingLinksService(client);
         this.trackingAnalytics = new TrackingAnalyticsService(client);
@@ -280,6 +311,14 @@ public final class VediSMM implements AutoCloseable {
 
     public CalendarService calendar() {
         return calendar;
+    }
+
+    public ProjectsService projects() {
+        return projects;
+    }
+
+    public PluginPublicationsService pluginPublications() {
+        return pluginPublications;
     }
 
     public AnalyticsService analytics() {

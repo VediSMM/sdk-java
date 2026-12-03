@@ -25,6 +25,8 @@ $services = [
     'Posts' => ['posts', 'Posts'],
     'Publication jobs' => ['jobs', 'Publication jobs'],
     'Calendar' => ['calendar', 'Calendar'],
+    'Projects' => ['projects', 'Projects'],
+    'Plugin publications' => ['pluginPublications', 'Plugin publications'],
     'Analytics' => ['analytics', 'Analytics'],
     'Tracking links' => ['trackingLinks', 'Tracking links'],
     'Tracking analytics' => ['trackingAnalytics', 'Tracking analytics'],
@@ -51,16 +53,16 @@ foreach ($services as $tag => $service) {
 foreach ($manifest['operations'] ?? [] as $operation) {
     $grouped[(string) $operation['tag']][] = $operation;
 }
-if (array_sum(array_map('count', $grouped)) !== 94) {
-    throw new RuntimeException('API reference requires exactly 94 operations.');
+if (array_sum(array_map('count', $grouped)) !== 108) {
+    throw new RuntimeException('API reference requires exactly 108 operations.');
 }
 
 function renderReference(array $services, array $grouped, array $focusedMethods, bool $russian): string
 {
     $title = $russian ? '# Справочник Java API' : '# Java API reference';
     $intro = $russian
-        ? 'Все 94 пользовательские операции доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.'
-        : 'All 94 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.';
+        ? 'Все 108 пользовательские операции доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.'
+        : 'All 108 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.';
     $result = $title . "\n\n" . $intro . "\n\n";
     foreach ($services as $tag => [$key, $englishTitle]) {
         $heading = $russian ? $tag : $englishTitle;

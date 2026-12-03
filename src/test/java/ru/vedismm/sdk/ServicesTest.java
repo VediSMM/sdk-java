@@ -349,7 +349,7 @@ final class ServicesTest {
                         operation -> expected.add(operation.path("operation_id").asText()));
 
         Map<String, List<String>> ownership = VediSMM.operationOwnership();
-        assertEquals(19, ownership.size());
+        assertEquals(21, ownership.size());
         Set<String> actual = new HashSet<>();
         ownership.forEach((service, operations) -> {
             assertFalse(service.isBlank());
@@ -363,7 +363,7 @@ final class ServicesTest {
     void everyCanonicalMethodHasSyncAndCancellationAwareAsyncSurface() {
         Map<String, Class<?>> services = new HashMap<>();
         VediSMM.serviceTypes().forEach((name, type) -> services.put(name, type));
-        assertEquals(19, services.size());
+        assertEquals(21, services.size());
 
         Set<String> annotated = new HashSet<>();
         services.values().forEach(type -> {

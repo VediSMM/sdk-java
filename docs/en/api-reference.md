@@ -1,6 +1,6 @@
 # Java API reference
 
-All 94 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.
+All 108 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.
 
 ## System
 
@@ -137,13 +137,37 @@ All 94 user operations are available synchronously and asynchronously. Tables sh
 | `sdk.jobs().getPublicationJob(CallOptions)` | `GET` | `/jobs/{job_id}` | jobs:read |
 | `sdk.jobs().listPublicationJobs(CallOptions)` | `GET` | `/jobs` | jobs:read |
 | `sdk.jobs().publishPost(CallOptions)` | `POST` | `/posts/{id}/publish` | posts:publish |
+| `sdk.jobs().recoverPostTarget(CallOptions)` | `POST` | `/posts/{id}/recover` | posts:publish |
 | `sdk.jobs().retryPostTargets(CallOptions)` | `POST` | `/posts/{id}/retry` | posts:publish |
 
 ## Calendar
 
 | SDK method | HTTP | Path | Scopes |
 | --- | --- | --- | --- |
+| `sdk.calendar().commitCalendarImport(CallOptions)` | `POST` | `/calendar/import/commit` | posts:publish, posts:write |
+| `sdk.calendar().getCalendarReadiness(CallOptions)` | `GET` | `/calendar/readiness` | calendar:read |
 | `sdk.calendar().listCalendarEvents(CallOptions)` | `GET` | `/calendar` | calendar:read |
+| `sdk.calendar().previewCalendarImport(CallOptions)` | `POST` | `/calendar/import/preview` | posts:read |
+
+## Projects
+
+| SDK method | HTTP | Path | Scopes |
+| --- | --- | --- | --- |
+| `sdk.projects().archiveProject(CallOptions)` | `DELETE` | `/projects/{project_id}` | projects:write |
+| `sdk.projects().attachProjectAsset(CallOptions)` | `POST` | `/projects/{project_id}/assets` | media:write, projects:write |
+| `sdk.projects().createProject(CallOptions)` | `POST` | `/projects` | projects:write |
+| `sdk.projects().getProject(CallOptions)` | `GET` | `/projects/{project_id}` | projects:read |
+| `sdk.projects().listProjects(CallOptions)` | `GET` | `/projects` | projects:read |
+| `sdk.projects().updateProject(CallOptions)` | `PATCH` | `/projects/{project_id}` | projects:write |
+
+## Plugin publications
+
+| SDK method | HTTP | Path | Scopes |
+| --- | --- | --- | --- |
+| `sdk.pluginPublications().createPluginPublicationDraft(CallOptions)` | `POST` | `/plugin-publications/drafts` | posts:write |
+| `sdk.pluginPublications().preflightPluginPublication(CallOptions)` | `POST` | `/plugin-publications/{id}/preflight` | posts:read |
+| `sdk.pluginPublications().publishPluginPublication(CallOptions)` | `POST` | `/plugin-publications/{id}/publish` | posts:publish |
+| `sdk.pluginPublications().schedulePluginPublication(CallOptions)` | `POST` | `/plugin-publications/{id}/schedule` | posts:publish |
 
 ## Analytics
 
