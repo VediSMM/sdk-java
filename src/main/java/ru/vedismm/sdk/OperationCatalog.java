@@ -69,6 +69,17 @@ public final class OperationCatalog {
                             List.of("204", "400", "401", "403", "413", "415", "422", "500"),
                             List.of("authenticated"))),
             Map.entry(
+                    "checkCommentAttachmentCapabilities",
+                    new Operation(
+                            "checkCommentAttachmentCapabilities",
+                            "POST",
+                            "/accounts/{id}/comment-attachment-capabilities",
+                            true,
+                            List.of("accounts:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "404", "422", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
                     "checkPostConstraints",
                     new Operation(
                             "checkPostConstraints",
@@ -603,6 +614,17 @@ public final class OperationCatalog {
                             List.of("200", "401", "403", "404", "500"),
                             List.of("authenticated"))),
             Map.entry(
+                    "inviteAgencyClient",
+                    new Operation(
+                            "inviteAgencyClient",
+                            "POST",
+                            "/agency/clients",
+                            true,
+                            List.of("agency:write"),
+                            List.of("application/json"),
+                            List.of("202", "400", "401", "403", "409", "413", "415", "422", "429", "500"),
+                            List.of("async_job", "authenticated"))),
+            Map.entry(
                     "listAccounts",
                     new Operation(
                             "listAccounts",
@@ -613,6 +635,17 @@ public final class OperationCatalog {
                             List.of(),
                             List.of("200", "400", "401", "403", "422", "500"),
                             List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listAgencyClients",
+                    new Operation(
+                            "listAgencyClients",
+                            "GET",
+                            "/agency/clients",
+                            true,
+                            List.of("agency:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "422", "500"),
+                            List.of("authenticated"))),
             Map.entry(
                     "listAnalyticsPosts",
                     new Operation(
@@ -991,6 +1024,17 @@ public final class OperationCatalog {
                             List.of("application/json"),
                             List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
                             List.of("async_job", "authenticated", "idempotency_key"))),
+            Map.entry(
+                    "revokeAgencyClient",
+                    new Operation(
+                            "revokeAgencyClient",
+                            "DELETE",
+                            "/agency/clients/{id}",
+                            true,
+                            List.of("agency:write"),
+                            List.of(),
+                            List.of("204", "401", "403", "404", "409", "500"),
+                            List.of("authenticated"))),
             Map.entry(
                     "revokePersonalToken",
                     new Operation(

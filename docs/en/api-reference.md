@@ -1,6 +1,6 @@
 # Java API reference
 
-All 108 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.
+All 112 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.
 
 ## System
 
@@ -39,6 +39,14 @@ All 108 user operations are available synchronously and asynchronously. Tables s
 | `sdk.sessions().getSession(CallOptions)` | `GET` | `/sessions/{id}` | profile:read |
 | `sdk.sessions().listSessions(CallOptions)` | `GET` | `/sessions` | profile:read |
 | `sdk.sessions().revokeSession(CallOptions)` | `DELETE` | `/sessions/{id}` | profile:write |
+
+## Agency
+
+| SDK method | HTTP | Path | Scopes |
+| --- | --- | --- | --- |
+| `sdk.agency().inviteAgencyClient(CallOptions)` | `POST` | `/agency/clients` | agency:write |
+| `sdk.agency().listAgencyClients(CallOptions)` | `GET` | `/agency/clients` | agency:read |
+| `sdk.agency().revokeAgencyClient(CallOptions)` | `DELETE` | `/agency/clients/{id}` | agency:write |
 
 ## Audit
 
@@ -89,6 +97,7 @@ All 108 user operations are available synchronously and asynchronously. Tables s
 
 | SDK method | HTTP | Path | Scopes |
 | --- | --- | --- | --- |
+| `sdk.accounts().checkCommentAttachmentCapabilities(CallOptions)` | `POST` | `/accounts/{id}/comment-attachment-capabilities` | accounts:read |
 | `sdk.accounts().disconnectAccount(CallOptions)` | `DELETE` | `/accounts/{id}` | accounts:write |
 | `sdk.accounts().getAccount(CallOptions)` | `GET` | `/accounts/{id}` | accounts:read |
 | `sdk.accounts().listAccounts(CallOptions)` | `GET` | `/accounts` | accounts:read |

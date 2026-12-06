@@ -17,6 +17,27 @@ public final class AccountsService extends AbstractService {
     }
 
     /**
+     * Calls the canonical checkCommentAttachmentCapabilities operation synchronously.
+     *
+     * @param options encoded path, query, headers, body, and call metadata
+     * @return the successful response and transport metadata
+     */
+    @ApiOperation("checkCommentAttachmentCapabilities")
+    public ApiResponse checkCommentAttachmentCapabilities(CallOptions options) {
+        return call("checkCommentAttachmentCapabilities", options);
+    }
+
+    /**
+     * Calls the canonical checkCommentAttachmentCapabilities operation asynchronously.
+     *
+     * @param options encoded path, query, headers, body, and call metadata
+     * @return a cancellable future for the successful response
+     */
+    public CompletableFuture<ApiResponse> checkCommentAttachmentCapabilitiesAsync(CallOptions options) {
+        return callAsync("checkCommentAttachmentCapabilities", options);
+    }
+
+    /**
      * Calls the canonical disconnectAccount operation synchronously.
      *
      * @param options encoded path, query, headers, body, and call metadata

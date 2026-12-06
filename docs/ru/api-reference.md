@@ -1,6 +1,6 @@
 # Справочник Java API
 
-Все 108 пользовательские операции доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.
+Все 112 пользовательские операции доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.
 
 ## System
 
@@ -39,6 +39,14 @@
 | `sdk.sessions().getSession(CallOptions)` | `GET` | `/sessions/{id}` | profile:read |
 | `sdk.sessions().listSessions(CallOptions)` | `GET` | `/sessions` | profile:read |
 | `sdk.sessions().revokeSession(CallOptions)` | `DELETE` | `/sessions/{id}` | profile:write |
+
+## Agency
+
+| Метод SDK | HTTP | Путь | Scopes |
+| --- | --- | --- | --- |
+| `sdk.agency().inviteAgencyClient(CallOptions)` | `POST` | `/agency/clients` | agency:write |
+| `sdk.agency().listAgencyClients(CallOptions)` | `GET` | `/agency/clients` | agency:read |
+| `sdk.agency().revokeAgencyClient(CallOptions)` | `DELETE` | `/agency/clients/{id}` | agency:write |
 
 ## Audit
 
@@ -89,6 +97,7 @@
 
 | Метод SDK | HTTP | Путь | Scopes |
 | --- | --- | --- | --- |
+| `sdk.accounts().checkCommentAttachmentCapabilities(CallOptions)` | `POST` | `/accounts/{id}/comment-attachment-capabilities` | accounts:read |
 | `sdk.accounts().disconnectAccount(CallOptions)` | `DELETE` | `/accounts/{id}` | accounts:write |
 | `sdk.accounts().getAccount(CallOptions)` | `GET` | `/accounts/{id}` | accounts:read |
 | `sdk.accounts().listAccounts(CallOptions)` | `GET` | `/accounts` | accounts:read |
