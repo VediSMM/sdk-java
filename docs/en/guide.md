@@ -90,7 +90,7 @@ Pass the exact raw request bytes, timestamp header, and `v1=` signature to `Webh
 
 ## Complete API
 
-See the [API reference](api-reference.md) for all 108 user operations and required scopes.
+See the [API reference](api-reference.md) for all 112 user operations and required scopes.
 
 
 ## Calendar readiness, CSV import, and publishing recovery

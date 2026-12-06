@@ -1,6 +1,6 @@
 # Java SDK VediSMM
 
-Нативный клиент Java 17+ для всех 108 операций публичного пользовательского API VediSMM v1. SDK содержит переиспользуемый безопасный HTTP transport, синхронные и `CompletableFuture`-вызовы, типизированные исключения, ленивую cursor-пагинацию, конечное ожидание jobs, streaming, helper идемпотентности и проверку webhook по исходным байтам. Административных методов нет.
+Нативный клиент Java 17+ для всех 112 операций публичного пользовательского API VediSMM v1. SDK содержит переиспользуемый безопасный HTTP transport, синхронные и `CompletableFuture`-вызовы, типизированные исключения, ленивую cursor-пагинацию, конечное ожидание jobs, streaming, helper идемпотентности и проверку webhook по исходным байтам. Административных методов нет.
 
 [English README](README.md) · [Руководство](docs/ru/guide.md) · [Справочник API](docs/ru/api-reference.md) · [Документация VediSMM API](https://vedismm.ru/docs/api)
 
@@ -14,7 +14,7 @@
 До настройки trusted publishing в Maven Central соберите точный тег в локальный Maven-репозиторий:
 
 ```bash
-git clone --branch v0.4.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.5.0 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ cd sdk-java
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.4.0</version>
+  <version>0.5.0</version>
 </dependency>
 ```
 
@@ -69,9 +69,9 @@ Tracking settings, аналитика, ошибки, отмена, пагина�
 
 ## Контракт
 
-- Версия API-контракта: `1.6.0`
-- SHA-256 контракта: `d3e44415ce57e5ac2155410eacabb6e37f3bb5cfb629c693664814d357265fad`
-- Пользовательские операции: `108/108`
+- Версия API-контракта: `1.8.0`
+- SHA-256 контракта: `1d2bde0a12794f32a25a91a5654cd2b872caaba7418c87ec0caa59d4a15ff5a3`
+- Пользовательские операции: `112/112`
 - Лицензия: MIT
 
 ## Фото в первом комментарии ВКонтакте
@@ -81,3 +81,7 @@ Tracking settings, аналитика, ошибки, отмена, пагина�
 Чтобы сохранить исходные байты и метаданные в медиатеке ВедиSMM, укажите текстовое поле `preserve_original=true` в multipart-запросе.
 
 При сборке тела для `CallOptions.bodySupplier` добавьте текстовую часть `preserve_original`.
+
+## Агентские клиенты
+
+Операции `listAgencyClients`, `inviteAgencyClient` и `revokeAgencyClient` входят в сервис агентства и работают с `agency:read` / `agency:write`. Клиент подтверждает приглашение в веб-кабинете.

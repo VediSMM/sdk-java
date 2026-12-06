@@ -3,6 +3,7 @@ package ru.vedismm.sdk;
 import java.util.List;
 import java.util.Map;
 import ru.vedismm.sdk.service.AccountsService;
+import ru.vedismm.sdk.service.AgencyService;
 import ru.vedismm.sdk.service.AnalyticsService;
 import ru.vedismm.sdk.service.AuditService;
 import ru.vedismm.sdk.service.AuthService;
@@ -42,6 +43,7 @@ public final class VediSMM implements AutoCloseable {
                             "verifyEmail")),
             Map.entry("profile", List.of("changePassword", "deleteMe", "getMe", "updateMe")),
             Map.entry("sessions", List.of("getSession", "listSessions", "revokeSession")),
+            Map.entry("agency", List.of("inviteAgencyClient", "listAgencyClients", "revokeAgencyClient")),
             Map.entry("audit", List.of("listAuditEvents")),
             Map.entry(
                     "personalTokens",
@@ -70,7 +72,14 @@ public final class VediSMM implements AutoCloseable {
                             "confirmAccountConnection",
                             "getAccountConnection",
                             "startAccountConnection")),
-            Map.entry("accounts", List.of("disconnectAccount", "getAccount", "listAccounts", "verifyAccount")),
+            Map.entry(
+                    "accounts",
+                    List.of(
+                            "checkCommentAttachmentCapabilities",
+                            "disconnectAccount",
+                            "getAccount",
+                            "listAccounts",
+                            "verifyAccount")),
             Map.entry(
                     "groups",
                     List.of(
@@ -175,6 +184,7 @@ public final class VediSMM implements AutoCloseable {
             Map.entry("auth", AuthService.class),
             Map.entry("profile", ProfileService.class),
             Map.entry("sessions", SessionsService.class),
+            Map.entry("agency", AgencyService.class),
             Map.entry("audit", AuditService.class),
             Map.entry("personalTokens", PersonalTokensService.class),
             Map.entry("preferences", PreferencesService.class),
@@ -198,6 +208,7 @@ public final class VediSMM implements AutoCloseable {
     private final AuthService auth;
     private final ProfileService profile;
     private final SessionsService sessions;
+    private final AgencyService agency;
     private final AuditService audit;
     private final PersonalTokensService personalTokens;
     private final PreferencesService preferences;
@@ -230,6 +241,7 @@ public final class VediSMM implements AutoCloseable {
         this.auth = new AuthService(client);
         this.profile = new ProfileService(client);
         this.sessions = new SessionsService(client);
+        this.agency = new AgencyService(client);
         this.audit = new AuditService(client);
         this.personalTokens = new PersonalTokensService(client);
         this.preferences = new PreferencesService(client);
@@ -267,6 +279,10 @@ public final class VediSMM implements AutoCloseable {
 
     public SessionsService sessions() {
         return sessions;
+    }
+
+    public AgencyService agency() {
+        return agency;
     }
 
     public AuditService audit() {

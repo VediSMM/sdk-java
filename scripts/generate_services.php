@@ -14,6 +14,7 @@ $services = [
     'Auth' => ['auth', 'AuthService'],
     'Profile' => ['profile', 'ProfileService'],
     'Sessions' => ['sessions', 'SessionsService'],
+    'Agency' => ['agency', 'AgencyService'],
     'Audit' => ['audit', 'AuditService'],
     'Personal tokens' => ['personalTokens', 'PersonalTokensService'],
     'Preferences' => ['preferences', 'PreferencesService'],
@@ -46,8 +47,8 @@ foreach ($manifest['operations'] ?? [] as $operation) {
     $grouped[$tag][] = (string) $operation['operation_id'];
 }
 
-if (array_sum(array_map('count', $grouped)) !== 108) {
-    throw new RuntimeException('Service generator requires exactly 108 operations.');
+if (array_sum(array_map('count', $grouped)) !== 112) {
+    throw new RuntimeException('Service generator requires exactly 112 operations.');
 }
 
 function javaString(string $value): string
