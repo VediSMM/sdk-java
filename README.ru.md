@@ -14,7 +14,7 @@
 До настройки trusted publishing в Maven Central соберите точный тег в локальный Maven-репозиторий:
 
 ```bash
-git clone --branch v0.3.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.4.0 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ cd sdk-java
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.3.0</version>
+  <version>0.4.0</version>
 </dependency>
 ```
 
@@ -69,7 +69,13 @@ Tracking settings, аналитика, ошибки, отмена, пагина�
 
 ## Контракт
 
-- Версия API-контракта: `1.5.0`
-- SHA-256 контракта: `c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53`
+- Версия API-контракта: `1.6.0`
+- SHA-256 контракта: `3417870e24504ebb954be9b4b79d60502cb06a23be85e564def468a4cb91601f`
 - Пользовательские операции: `108/108`
 - Лицензия: MIT
+
+## Оригиналы файлов в первом комментарии ВКонтакте
+
+Загрузите JPEG или PNG методом загрузки медиа. Укажите текстовое поле `preserve_original=true` в multipart-запросе, чтобы сохранить исходные байты и метаданные. При создании или редактировании черновика передайте до десяти ID через `first_comment_media_ids` в теле JSON. Поле `media_ids` относится к самой записи. Выберите цель ВКонтакте и при необходимости добавьте текст в `first_comment`. При редактировании пустой массив удаляет файлы комментария, отсутствие поля сохраняет их.
+
+При сборке тела для `CallOptions.bodySupplier` добавьте текстовую часть `preserve_original`.

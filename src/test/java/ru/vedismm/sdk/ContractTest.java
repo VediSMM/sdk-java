@@ -23,9 +23,9 @@ final class ContractTest {
                     OperationCatalog.operationIds().contains(id), id);
         }
         JsonNode manifest = JSON.readTree(Files.readAllBytes(Path.of("contract/sdk-operations.json")));
-        assertEquals("1.5.0", manifest.path("contract_version").asText());
+        assertEquals("1.6.0", manifest.path("contract_version").asText());
         assertEquals(
-                "c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53",
+                "3417870e24504ebb954be9b4b79d60502cb06a23be85e564def468a4cb91601f",
                 manifest.path("contract_sha256").asText());
         assertEquals(108, manifest.path("operation_count").asInt());
 
