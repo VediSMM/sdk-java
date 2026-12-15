@@ -39,6 +39,7 @@ import ru.vedismm.sdk.model.CallOptions;
 import ru.vedismm.sdk.model.PostTrackingRequestOptions;
 import ru.vedismm.sdk.model.TrackingLinkCreateRequest;
 import ru.vedismm.sdk.model.TrackingSettings;
+import ru.vedismm.sdk.model.VkPhotoLayout;
 import ru.vedismm.sdk.service.ApiOperation;
 import ru.vedismm.sdk.service.TrackingLinksService;
 
@@ -51,6 +52,60 @@ final class ServicesTest {
         if (server != null) {
             server.stop(0);
         }
+    }
+
+    @Test
+    void vkPhotoLayoutIsOnlySentWhenRequested() throws Exception {
+        List<CapturedRequest> requests = new ArrayList<>();
+        server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            requests.add(capture(exchange));
+            exchange.getResponseHeaders().add("Content-Type", "application/json");
+            switch (exchange.getRequestURI().getPath()) {
+                case "/posts" -> respond(exchange, 201, "{\"data\":{\"options\":{\"vk_photo_layout\":\"grid\"}}}");
+                case "/plugin-publications/42/preflight" ->
+                    respond(exchange, 200, "{\"data\":{\"vk_photo_layout\":\"grid\"}}");
+                default -> respond(exchange, 200, "{}");
+            }
+        });
+        server.start();
+
+        Map<String, Object> grid = Map.of("media_ids", List.of(3, 4), "vk_photo_layout", VkPhotoLayout.GRID);
+        try (VediSMM sdk = localSdk()) {
+            ApiResponse created = sdk.posts()
+                    .createPostDraft(CallOptions.idempotencyKey("create-layout").withJsonBody(grid));
+            assertEquals(
+                    "grid", created.data().at("/data/options/vk_photo_layout").asText());
+            sdk.posts().checkPostConstraints(CallOptions.empty().withJsonBody(grid));
+            Map<String, Object> draft = new HashMap<>(grid);
+            draft.put("project_id", "00000000-0000-4000-8000-000000000001");
+            sdk.pluginPublications()
+                    .createPluginPublicationDraft(
+                            CallOptions.idempotencyKey("plugin-layout").withJsonBody(draft));
+            ApiResponse preflight = sdk.pluginPublications()
+                    .preflightPluginPublication(
+                            CallOptions.empty().withPath("id", 42).withJsonBody(Map.of("action", "publish")));
+            assertEquals("grid", preflight.data().at("/data/vk_photo_layout").asText());
+            sdk.posts()
+                    .updatePostDraft(CallOptions.ifMatch("\"1\"")
+                            .withPath("id", 42)
+                            .withJsonBody(Map.of("vk_photo_layout", VkPhotoLayout.CAROUSEL)));
+            sdk.posts()
+                    .updatePostDraft(
+                            CallOptions.ifMatch("\"2\"").withPath("id", 42).withJsonBody(Map.of("content", "updated")));
+        }
+
+        assertEquals(6, requests.size());
+        for (CapturedRequest request : requests.subList(0, 3)) {
+            assertEquals(
+                    "grid",
+                    JSON.readTree(request.body()).path("vk_photo_layout").asText());
+        }
+        assertFalse(JSON.readTree(requests.get(3).body()).has("vk_photo_layout"));
+        assertEquals(
+                "carousel",
+                JSON.readTree(requests.get(4).body()).path("vk_photo_layout").asText());
+        assertFalse(JSON.readTree(requests.get(5).body()).has("vk_photo_layout"));
     }
 
     @Test
@@ -112,7 +167,7 @@ final class ServicesTest {
         filter.put("link_id", 42);
         CallOptions traced = CallOptions.builder().header("X-Trace", "kept").build();
 
-        try (VediSMM sdk = trackingSdk()) {
+        try (VediSMM sdk = localSdk()) {
             sdk.trackingLinks()
                     .create(
                             new TrackingLinkCreateRequest("https://example.com/raw"),
@@ -177,7 +232,7 @@ final class ServicesTest {
     void requiredTrackingHeadersAreRejectedBeforeIo() throws Exception {
         AtomicInteger requests = new AtomicInteger();
         server = trackingServer(new ArrayList<>(), requests);
-        try (VediSMM sdk = trackingSdk()) {
+        try (VediSMM sdk = localSdk()) {
             Map<String, String> body = Map.of("destination_url", "https://example.com");
             assertThrows(ConfigurationException.class, () -> sdk.trackingLinks().create(body, null));
             assertThrows(
@@ -194,7 +249,7 @@ final class ServicesTest {
         AtomicInteger requests = new AtomicInteger();
         server = trackingServer(new ArrayList<>(), requests);
         CallOptions injected = CallOptions.builder().query("cursor", "injected").build();
-        try (VediSMM sdk = trackingSdk()) {
+        try (VediSMM sdk = localSdk()) {
             assertThrows(
                     ConfigurationException.class,
                     () -> sdk.trackingLinks()
@@ -305,7 +360,7 @@ final class ServicesTest {
         filter.put("to", "2026-08-13");
         filter.put("limit", 1);
 
-        try (VediSMM sdk = trackingSdk()) {
+        try (VediSMM sdk = localSdk()) {
             List<Pager<JsonNode>> pagers = List.of(
                     sdk.trackingLinks().iterate(Map.of("limit", 1)),
                     sdk.trackingAnalytics().iterateLinks(filter),
@@ -432,7 +487,7 @@ final class ServicesTest {
         return created;
     }
 
-    private VediSMM trackingSdk() {
+    private VediSMM localSdk() {
         return new VediSMM(ClientConfig.builder()
                 .baseUri(URI.create("http://127.0.0.1:" + server.getAddress().getPort()))
                 .accessToken("tracking-test-token")

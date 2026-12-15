@@ -1,10 +1,13 @@
 package ru.vedismm.examples;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.List;
 import java.util.Map;
 import ru.vedismm.sdk.ClientConfig;
 import ru.vedismm.sdk.VediSMM;
 import ru.vedismm.sdk.helper.Idempotency;
 import ru.vedismm.sdk.model.CallOptions;
+import ru.vedismm.sdk.model.VkPhotoLayout;
 
 /** Compile-only quickstart; it performs no production request. */
 public final class Quickstart {
@@ -17,6 +20,12 @@ public final class Quickstart {
             return;
         }
         try (VediSMM sdk = new VediSMM(ClientConfig.builder().accessToken(token).build())) {
+            // Replace these IDs before passing the options to sdk.posts().checkPostConstraints().
+            CallOptions constraints = CallOptions.empty().withJsonBody(Map.of(
+                    "account_ids", List.of(42),
+                    "media_ids", List.of(101, 102),
+                    "vk_photo_layout", VkPhotoLayout.GRID));
+            System.out.println(new ObjectMapper().valueToTree(constraints.jsonBody()).toString());
             CallOptions publish = CallOptions.builder()
                     .path("id", 42)
                     .idempotencyKey(Idempotency.newKey())

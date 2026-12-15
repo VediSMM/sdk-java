@@ -18,6 +18,7 @@ $required = [
     'ru/vedismm/sdk/VediSMMClient.class',
     'ru/vedismm/sdk/OperationCatalog.class',
     'ru/vedismm/sdk/model/TrackingSettings.class',
+    'ru/vedismm/sdk/model/VkPhotoLayout.class',
     'ru/vedismm/sdk/service/TrackingLinksService.class',
     'ru/vedismm/sdk/service/TrackingAnalyticsService.class',
     'ru/vedismm/sdk/webhook/WebhookVerifier.class',
