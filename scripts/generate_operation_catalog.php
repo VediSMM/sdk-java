@@ -59,7 +59,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Canonical immutable user-operation catalog for VediSMM API contract 1.5.0. */
+/** Canonical immutable user-operation catalog for VediSMM API contract %s. */
 public final class OperationCatalog {
     private static final Map<String, Operation> OPERATIONS = Map.ofEntries(
 %s
@@ -113,4 +113,4 @@ if (!is_dir($source) && !mkdir($source, 0777, true) && !is_dir($source)) {
 }
 
 file_put_contents($source . '/Operation.java', $operation . "\n");
-file_put_contents($source . '/OperationCatalog.java', sprintf($catalog, implode(",\n", $entries)) . "\n");
+file_put_contents($source . '/OperationCatalog.java', sprintf($catalog, $manifest['contract_version'], implode(",\n", $entries)) . "\n");

@@ -14,7 +14,7 @@
 До настройки trusted publishing в Maven Central соберите точный тег в локальный Maven-репозиторий:
 
 ```bash
-git clone --branch v0.5.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.6.0 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ cd sdk-java
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.5.0</version>
+  <version>0.6.0</version>
 </dependency>
 ```
 
@@ -69,10 +69,14 @@ Tracking settings, аналитика, ошибки, отмена, пагина�
 
 ## Контракт
 
-- Версия API-контракта: `1.8.0`
-- SHA-256 контракта: `1d2bde0a12794f32a25a91a5654cd2b872caaba7418c87ec0caa59d4a15ff5a3`
+- Версия API-контракта: `1.9.0`
+- SHA-256 контракта: `a55c63465d4fbaa18432c188ee9d64e99e82217df4e209b05216a00f736afb85`
 - Пользовательские операции: `112/112`
 - Лицензия: MIT
+
+## Вид фотографий ВКонтакте
+
+Для обычной записи в сообществе ВКонтакте с 2–10 фотографиями без других медиа передайте `vk_photo_layout` на верхнем уровне JSON. Значение `VkPhotoLayout.GRID` задаёт сетку, `VkPhotoLayout.CAROUSEL` — карусель. Для новых записей по умолчанию выбрана карусель. Пропуск поля в PATCH сохраняет прежний выбор. [Как проверить черновик без публикации](docs/ru/guide.md#вид-фотографий-вконтакте).
 
 ## Фото в первом комментарии ВКонтакте
 
