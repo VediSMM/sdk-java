@@ -1,6 +1,6 @@
 # Java API reference
 
-All 112 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.
+All 117 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.
 
 ## System
 
@@ -187,6 +187,16 @@ All 112 user operations are available synchronously and asynchronously. Tables s
 | `sdk.analytics().getAnalyticsSummary(CallOptions)` | `GET` | `/analytics/summary` | analytics:read |
 | `sdk.analytics().getAnalyticsTimeseries(CallOptions)` | `GET` | `/analytics/timeseries` | analytics:read |
 | `sdk.analytics().listAnalyticsPosts(CallOptions)` | `GET` | `/analytics/posts` | analytics:read |
+| `sdk.analytics().listAnalyticsVkPosts(CallOptions)` | `GET` | `/analytics/vk-posts` | analytics:read |
+
+## Mobile
+
+| SDK method | HTTP | Path | Scopes |
+| --- | --- | --- | --- |
+| `sdk.mobile().getMobileActivity(CallOptions)` | `GET` | `/mobile/activity` | analytics:read, tracking:read |
+| `sdk.mobile().getMobileThread(CallOptions)` | `GET` | `/mobile/comments/{id}` | posts:read |
+| `sdk.mobile().listMobileComments(CallOptions)` | `GET` | `/mobile/comments` | posts:read |
+| `sdk.mobile().respondMobileThread(CallOptions)` | `POST` | `/mobile/comments/{id}` | posts:publish, posts:read |
 
 ## Tracking links
 

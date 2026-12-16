@@ -70,7 +70,8 @@ final class ServicesTest {
         });
         server.start();
 
-        Map<String, Object> grid = Map.of("media_ids", List.of(3, 4), "vk_photo_layout", VkPhotoLayout.GRID);
+        Map<String, Object> grid =
+                Map.of("media_ids", List.of(3, 4), "vk_photo_layout", VkPhotoLayout.GRID, "vk_story", true);
         try (VediSMM sdk = localSdk()) {
             ApiResponse created = sdk.posts()
                     .createPostDraft(CallOptions.idempotencyKey("create-layout").withJsonBody(grid));
@@ -97,6 +98,7 @@ final class ServicesTest {
 
         assertEquals(6, requests.size());
         for (CapturedRequest request : requests.subList(0, 3)) {
+            assertTrue(JSON.readTree(request.body()).path("vk_story").asBoolean());
             assertEquals(
                     "grid",
                     JSON.readTree(request.body()).path("vk_photo_layout").asText());
@@ -404,7 +406,7 @@ final class ServicesTest {
                         operation -> expected.add(operation.path("operation_id").asText()));
 
         Map<String, List<String>> ownership = VediSMM.operationOwnership();
-        assertEquals(22, ownership.size());
+        assertEquals(23, ownership.size());
         Set<String> actual = new HashSet<>();
         ownership.forEach((service, operations) -> {
             assertFalse(service.isBlank());
@@ -418,7 +420,7 @@ final class ServicesTest {
     void everyCanonicalMethodHasSyncAndCancellationAwareAsyncSurface() {
         Map<String, Class<?>> services = new HashMap<>();
         VediSMM.serviceTypes().forEach((name, type) -> services.put(name, type));
-        assertEquals(22, services.size());
+        assertEquals(23, services.size());
 
         Set<String> annotated = new HashSet<>();
         services.values().forEach(type -> {

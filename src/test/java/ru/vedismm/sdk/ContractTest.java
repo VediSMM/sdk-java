@@ -23,11 +23,11 @@ final class ContractTest {
                     OperationCatalog.operationIds().contains(id), id);
         }
         JsonNode manifest = JSON.readTree(Files.readAllBytes(Path.of("contract/sdk-operations.json")));
-        assertEquals("1.9.0", manifest.path("contract_version").asText());
+        assertEquals("1.12.0", manifest.path("contract_version").asText());
         assertEquals(
-                "a55c63465d4fbaa18432c188ee9d64e99e82217df4e209b05216a00f736afb85",
+                "e69c628b1ed234a197bb16e8bbb288f37734e7b692c4ddc8f86659e23f3db335",
                 manifest.path("contract_sha256").asText());
-        assertEquals(112, manifest.path("operation_count").asInt());
+        assertEquals(117, manifest.path("operation_count").asInt());
 
         Set<String> expected = new HashSet<>();
         for (JsonNode operation : manifest.path("operations")) {
@@ -38,7 +38,7 @@ final class ContractTest {
             expected.add(operationId);
         }
 
-        assertEquals(112, expected.size());
+        assertEquals(117, expected.size());
         assertEquals(expected, OperationCatalog.operationIds());
     }
 

@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Canonical immutable user-operation catalog for VediSMM API contract 1.9.0. */
+/** Canonical immutable user-operation catalog for VediSMM API contract 1.12.0. */
 public final class OperationCatalog {
     private static final Map<String, Operation> OPERATIONS = Map.ofEntries(
             Map.entry(
@@ -449,6 +449,28 @@ public final class OperationCatalog {
                             List.of("200", "401", "403", "404", "500"),
                             List.of("authenticated", "binary_response"))),
             Map.entry(
+                    "getMobileActivity",
+                    new Operation(
+                            "getMobileActivity",
+                            "GET",
+                            "/mobile/activity",
+                            true,
+                            List.of("analytics:read", "tracking:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "422", "429", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
+                    "getMobileThread",
+                    new Operation(
+                            "getMobileThread",
+                            "GET",
+                            "/mobile/comments/{id}",
+                            true,
+                            List.of("posts:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "422", "429", "500"),
+                            List.of("authenticated"))),
+            Map.entry(
                     "getNetwork",
                     new Operation(
                             "getNetwork",
@@ -658,6 +680,17 @@ public final class OperationCatalog {
                             List.of("200", "400", "401", "403", "422", "500"),
                             List.of("authenticated", "cursor_pagination"))),
             Map.entry(
+                    "listAnalyticsVkPosts",
+                    new Operation(
+                            "listAnalyticsVkPosts",
+                            "GET",
+                            "/analytics/vk-posts",
+                            true,
+                            List.of("analytics:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
                     "listAuditEvents",
                     new Operation(
                             "listAuditEvents",
@@ -711,6 +744,17 @@ public final class OperationCatalog {
                             List.of("media:read"),
                             List.of(),
                             List.of("200", "400", "401", "403", "422", "500"),
+                            List.of("authenticated", "cursor_pagination"))),
+            Map.entry(
+                    "listMobileComments",
+                    new Operation(
+                            "listMobileComments",
+                            "GET",
+                            "/mobile/comments",
+                            true,
+                            List.of("posts:read"),
+                            List.of(),
+                            List.of("200", "401", "403", "404", "422", "429", "500"),
                             List.of("authenticated", "cursor_pagination"))),
             Map.entry(
                     "listNetworks",
@@ -1002,6 +1046,17 @@ public final class OperationCatalog {
                             List.of("application/json"),
                             List.of("204", "400", "413", "415", "422", "429", "500", "503"),
                             List.of("service_unavailable"))),
+            Map.entry(
+                    "respondMobileThread",
+                    new Operation(
+                            "respondMobileThread",
+                            "POST",
+                            "/mobile/comments/{id}",
+                            true,
+                            List.of("posts:publish", "posts:read"),
+                            List.of("application/json"),
+                            List.of("200", "202", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500"),
+                            List.of("async_job", "authenticated", "idempotency_key"))),
             Map.entry(
                     "retryPostTargets",
                     new Operation(

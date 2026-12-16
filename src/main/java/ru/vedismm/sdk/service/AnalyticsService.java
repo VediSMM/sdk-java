@@ -120,4 +120,25 @@ public final class AnalyticsService extends AbstractService {
     public CompletableFuture<ApiResponse> listAnalyticsPostsAsync(CallOptions options) {
         return callAsync("listAnalyticsPosts", options);
     }
+
+    /**
+     * Calls the canonical listAnalyticsVkPosts operation synchronously.
+     *
+     * @param options encoded path, query, headers, body, and call metadata
+     * @return the successful response and transport metadata
+     */
+    @ApiOperation("listAnalyticsVkPosts")
+    public ApiResponse listAnalyticsVkPosts(CallOptions options) {
+        return call("listAnalyticsVkPosts", options);
+    }
+
+    /**
+     * Calls the canonical listAnalyticsVkPosts operation asynchronously.
+     *
+     * @param options encoded path, query, headers, body, and call metadata
+     * @return a cancellable future for the successful response
+     */
+    public CompletableFuture<ApiResponse> listAnalyticsVkPostsAsync(CallOptions options) {
+        return callAsync("listAnalyticsVkPosts", options);
+    }
 }
