@@ -29,6 +29,7 @@ $services = [
     'Projects' => ['projects', 'Projects'],
     'Plugin publications' => ['pluginPublications', 'Plugin publications'],
     'Analytics' => ['analytics', 'Analytics'],
+    'Mobile' => ['mobile', 'Mobile'],
     'Tracking links' => ['trackingLinks', 'Tracking links'],
     'Tracking analytics' => ['trackingAnalytics', 'Tracking analytics'],
     'Webhooks' => ['webhooks', 'Webhooks'],
@@ -54,16 +55,16 @@ foreach ($services as $tag => $service) {
 foreach ($manifest['operations'] ?? [] as $operation) {
     $grouped[(string) $operation['tag']][] = $operation;
 }
-if (array_sum(array_map('count', $grouped)) !== 112) {
-    throw new RuntimeException('API reference requires exactly 112 operations.');
+if (array_sum(array_map('count', $grouped)) !== 117) {
+    throw new RuntimeException('API reference requires exactly 117 operations.');
 }
 
 function renderReference(array $services, array $grouped, array $focusedMethods, bool $russian): string
 {
     $title = $russian ? '# Справочник Java API' : '# Java API reference';
     $intro = $russian
-        ? 'Все 112 пользовательские операции доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.'
-        : 'All 112 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.';
+        ? 'Все 117 пользовательских операций доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.'
+        : 'All 117 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.';
     $result = $title . "\n\n" . $intro . "\n\n";
     foreach ($services as $tag => [$key, $englishTitle]) {
         $heading = $russian ? $tag : $englishTitle;
