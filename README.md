@@ -14,7 +14,7 @@ Native Java 17+ client for all 117 operations of the VediSMM public user API v1.
 Until Maven Central trusted publishing is configured, build the exact immutable source tag into your local Maven repository:
 
 ```bash
-git clone --branch v0.7.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.8.0 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ Then add the native package:
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.7.0</version>
+  <version>0.8.0</version>
 </dependency>
 ```
 
@@ -75,8 +75,8 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, errors, asyn
 
 ## Contract
 
-- API contract: `1.12.0`
-- Contract SHA-256: `e69c628b1ed234a197bb16e8bbb288f37734e7b692c4ddc8f86659e23f3db335`
+- API contract: `1.13.0`
+- Contract SHA-256: `d9a35f79a469753c7a9f65a317bbde1b68a4254c642db2172e92f4827615d382`
 - User operations: `117/117`
 - License: MIT
 
@@ -105,3 +105,7 @@ After each successful community wall post, a separate story links to that post. 
 Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
 
 [All 117 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
+
+## VK community message button
+
+Send `"vk_message_button": true` at the top level of a constraint check or draft request. Connect a community via VK ID, enable its messages and attach 1–10 photos without video. The button opens the chat of the publishing community. Check `options.vk_message_button` in the post response and `vk_message_button` at preflight. Omit the field on PATCH to keep the choice or send `false` to disable it. Obtain fresh approval after changes.
