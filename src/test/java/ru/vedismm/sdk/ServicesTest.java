@@ -70,8 +70,15 @@ final class ServicesTest {
         });
         server.start();
 
-        Map<String, Object> grid =
-                Map.of("media_ids", List.of(3, 4), "vk_photo_layout", VkPhotoLayout.GRID, "vk_story", true);
+        Map<String, Object> grid = Map.of(
+                "media_ids",
+                List.of(3, 4),
+                "vk_photo_layout",
+                VkPhotoLayout.GRID,
+                "vk_story",
+                true,
+                "vk_message_button",
+                true);
         try (VediSMM sdk = localSdk()) {
             ApiResponse created = sdk.posts()
                     .createPostDraft(CallOptions.idempotencyKey("create-layout").withJsonBody(grid));
@@ -99,6 +106,7 @@ final class ServicesTest {
         assertEquals(6, requests.size());
         for (CapturedRequest request : requests.subList(0, 3)) {
             assertTrue(JSON.readTree(request.body()).path("vk_story").asBoolean());
+            assertTrue(JSON.readTree(request.body()).path("vk_message_button").asBoolean());
             assertEquals(
                     "grid",
                     JSON.readTree(request.body()).path("vk_photo_layout").asText());
