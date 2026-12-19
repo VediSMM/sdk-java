@@ -294,6 +294,9 @@ public final class VediSMMClient implements AutoCloseable {
         if (token != null) {
             result.put("Authorization", List.of("Bearer " + token));
             result.put("X-API-Token", List.of(token));
+            if (result.keySet().stream().noneMatch("X-VediSMM-Client"::equalsIgnoreCase)) {
+                result.put("X-VediSMM-Client", List.of("sdk-java"));
+            }
         }
         if (nonBlank(options.idempotencyKey())) {
             validateHeaderValue("idempotency key", options.idempotencyKey());
