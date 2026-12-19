@@ -14,7 +14,7 @@ Native Java 17+ client for all 117 operations of the VediSMM public user API v1.
 Until Maven Central trusted publishing is configured, build the exact immutable source tag into your local Maven repository:
 
 ```bash
-git clone --branch v0.8.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.8.1 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ Then add the native package:
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.8.0</version>
+  <version>0.8.1</version>
 </dependency>
 ```
 
@@ -75,8 +75,8 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, errors, asyn
 
 ## Contract
 
-- API contract: `1.13.0`
-- Contract SHA-256: `d9a35f79a469753c7a9f65a317bbde1b68a4254c642db2172e92f4827615d382`
+- API contract: `1.15.0`
+- Contract SHA-256: `996827ebe5931cfd03332679b1896c76708554be58fe6b158920c53ba9ee9963`
 - User operations: `117/117`
 - License: MIT
 
@@ -109,3 +109,7 @@ Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected net
 ## VK community message button
 
 Send `"vk_message_button": true` at the top level of a constraint check or draft request. Connect a community via VK ID, enable its messages and attach 1–10 photos without video. The button opens the chat of the publishing community. Check `options.vk_message_button` in the post response and `vk_message_button` at preflight. Omit the field on PATCH to keep the choice or send `false` to disable it. Obtain fresh approval after changes.
+
+## Request limits
+
+Authenticated requests send `sdk-java` in `X-VediSMM-Client`. API, MCP, SDK and plugin requests share a per-user quota. On HTTP 429, wait for the number of seconds in `Retry-After`. Check usage in the [dashboard](https://vedismm.ru/app/api).

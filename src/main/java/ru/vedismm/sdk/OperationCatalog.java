@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Canonical immutable user-operation catalog for VediSMM API contract 1.13.0. */
+/** Canonical immutable user-operation catalog for VediSMM API contract 1.15.0. */
 public final class OperationCatalog {
     private static final Map<String, Operation> OPERATIONS = Map.ofEntries(
             Map.entry(
@@ -16,8 +16,8 @@ public final class OperationCatalog {
                             true,
                             List.of("projects:write"),
                             List.of(),
-                            List.of("204", "401", "403", "404", "409", "412", "428", "500"),
-                            List.of("authenticated", "optimistic_concurrency"))),
+                            List.of("204", "401", "403", "404", "409", "412", "428", "429", "500", "503"),
+                            List.of("authenticated", "optimistic_concurrency", "service_unavailable"))),
             Map.entry(
                     "archiveTrackingLink",
                     new Operation(
@@ -28,8 +28,8 @@ public final class OperationCatalog {
                             List.of("tracking:write"),
                             List.of(),
                             List.of(
-                                    "200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "500",
-                                    "503"),
+                                    "200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "429",
+                                    "500", "503"),
                             List.of(
                                     "authenticated",
                                     "etag_response",
@@ -44,8 +44,8 @@ public final class OperationCatalog {
                             true,
                             List.of("media:write", "projects:write"),
                             List.of("application/json"),
-                            List.of("201", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("authenticated", "etag_response"))),
+                            List.of("201", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
                     "cancelAccountConnection",
                     new Operation(
@@ -55,8 +55,8 @@ public final class OperationCatalog {
                             true,
                             List.of("accounts:write"),
                             List.of(),
-                            List.of("204", "401", "403", "404", "409", "500"),
-                            List.of("authenticated"))),
+                            List.of("204", "401", "403", "404", "409", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "changePassword",
                     new Operation(
@@ -66,8 +66,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of("application/json"),
-                            List.of("204", "400", "401", "403", "413", "415", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("204", "400", "401", "403", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "checkCommentAttachmentCapabilities",
                     new Operation(
@@ -77,8 +77,8 @@ public final class OperationCatalog {
                             true,
                             List.of("accounts:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "404", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "400", "401", "403", "404", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "checkPostConstraints",
                     new Operation(
@@ -88,8 +88,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:read"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "413", "415", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "400", "401", "403", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "commitCalendarImport",
                     new Operation(
@@ -99,8 +99,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:publish", "posts:write"),
                             List.of("application/json"),
-                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "500"),
-                            List.of("authenticated", "idempotency_key"))),
+                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "confirmAccountConnection",
                     new Operation(
@@ -110,8 +110,8 @@ public final class OperationCatalog {
                             true,
                             List.of("accounts:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("authenticated", "idempotency_key"))),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "createContentTemplate",
                     new Operation(
@@ -121,8 +121,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of("application/json"),
-                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "500"),
-                            List.of("authenticated", "etag_response"))),
+                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
                     "createGroup",
                     new Operation(
@@ -132,8 +132,8 @@ public final class OperationCatalog {
                             true,
                             List.of("groups:write"),
                             List.of("application/json"),
-                            List.of("201", "400", "401", "403", "413", "415", "422", "500"),
-                            List.of("authenticated", "etag_response"))),
+                            List.of("201", "400", "401", "403", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
                     "createPersonalToken",
                     new Operation(
@@ -143,8 +143,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of("application/json"),
-                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "createPluginPublicationDraft",
                     new Operation(
@@ -154,8 +154,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:write"),
                             List.of("application/json"),
-                            List.of("201", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("authenticated", "etag_response", "idempotency_key"))),
+                            List.of("201", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "createPostDraft",
                     new Operation(
@@ -165,8 +165,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:write"),
                             List.of("application/json"),
-                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "500"),
-                            List.of("authenticated", "etag_response", "idempotency_key"))),
+                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "createProject",
                     new Operation(
@@ -176,8 +176,8 @@ public final class OperationCatalog {
                             true,
                             List.of("projects:write"),
                             List.of("application/json"),
-                            List.of("201", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("authenticated", "etag_response"))),
+                            List.of("201", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
                     "createTrackingLink",
                     new Operation(
@@ -187,7 +187,7 @@ public final class OperationCatalog {
                             true,
                             List.of("tracking:write"),
                             List.of("application/json"),
-                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "500", "503"),
+                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "429", "500", "503"),
                             List.of("authenticated", "etag_response", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "createWebhook",
@@ -198,8 +198,8 @@ public final class OperationCatalog {
                             true,
                             List.of("webhooks:write"),
                             List.of("application/json"),
-                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "500"),
-                            List.of("authenticated", "etag_response", "idempotency_key"))),
+                            List.of("201", "400", "401", "403", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "deleteContentTemplate",
                     new Operation(
@@ -209,8 +209,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of(),
-                            List.of("204", "401", "403", "404", "412", "428", "500"),
-                            List.of("authenticated", "optimistic_concurrency"))),
+                            List.of("204", "401", "403", "404", "412", "428", "429", "500", "503"),
+                            List.of("authenticated", "optimistic_concurrency", "service_unavailable"))),
             Map.entry(
                     "deleteGroup",
                     new Operation(
@@ -220,8 +220,8 @@ public final class OperationCatalog {
                             true,
                             List.of("groups:write"),
                             List.of(),
-                            List.of("204", "401", "403", "404", "409", "412", "428", "500"),
-                            List.of("authenticated", "optimistic_concurrency"))),
+                            List.of("204", "401", "403", "404", "409", "412", "428", "429", "500", "503"),
+                            List.of("authenticated", "optimistic_concurrency", "service_unavailable"))),
             Map.entry(
                     "deleteMe",
                     new Operation(
@@ -231,8 +231,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of("application/json"),
-                            List.of("202", "400", "401", "403", "409", "413", "415", "422", "500"),
-                            List.of("async_job", "authenticated", "idempotency_key"))),
+                            List.of("202", "400", "401", "403", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("async_job", "authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "deleteMedia",
                     new Operation(
@@ -242,8 +242,8 @@ public final class OperationCatalog {
                             true,
                             List.of("media:write"),
                             List.of(),
-                            List.of("204", "401", "403", "404", "409", "500"),
-                            List.of("authenticated"))),
+                            List.of("204", "401", "403", "404", "409", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "deletePostDraft",
                     new Operation(
@@ -253,8 +253,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:write"),
                             List.of(),
-                            List.of("204", "401", "403", "404", "409", "412", "428", "500"),
-                            List.of("authenticated", "optimistic_concurrency"))),
+                            List.of("204", "401", "403", "404", "409", "412", "428", "429", "500", "503"),
+                            List.of("authenticated", "optimistic_concurrency", "service_unavailable"))),
             Map.entry(
                     "deletePostEverywhere",
                     new Operation(
@@ -264,8 +264,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:publish"),
                             List.of("application/json"),
-                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("async_job", "authenticated", "idempotency_key"))),
+                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("async_job", "authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "deleteWebhook",
                     new Operation(
@@ -275,8 +275,8 @@ public final class OperationCatalog {
                             true,
                             List.of("webhooks:write"),
                             List.of(),
-                            List.of("204", "401", "403", "404", "412", "428", "500"),
-                            List.of("authenticated", "optimistic_concurrency"))),
+                            List.of("204", "401", "403", "404", "412", "428", "429", "500", "503"),
+                            List.of("authenticated", "optimistic_concurrency", "service_unavailable"))),
             Map.entry(
                     "disableTrackingLink",
                     new Operation(
@@ -287,8 +287,8 @@ public final class OperationCatalog {
                             List.of("tracking:write"),
                             List.of(),
                             List.of(
-                                    "200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "500",
-                                    "503"),
+                                    "200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "429",
+                                    "500", "503"),
                             List.of(
                                     "authenticated",
                                     "etag_response",
@@ -303,8 +303,8 @@ public final class OperationCatalog {
                             true,
                             List.of("accounts:write"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "409", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "409", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "forgotPassword",
                     new Operation(
@@ -325,8 +325,8 @@ public final class OperationCatalog {
                             true,
                             List.of("accounts:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getAccountConnection",
                     new Operation(
@@ -336,8 +336,8 @@ public final class OperationCatalog {
                             true,
                             List.of("accounts:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getAnalyticsAudience",
                     new Operation(
@@ -347,8 +347,8 @@ public final class OperationCatalog {
                             true,
                             List.of("analytics:read"),
                             List.of(),
-                            List.of("200", "401", "403", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getAnalyticsNetworks",
                     new Operation(
@@ -358,8 +358,8 @@ public final class OperationCatalog {
                             true,
                             List.of("analytics:read"),
                             List.of(),
-                            List.of("200", "401", "403", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getAnalyticsSummary",
                     new Operation(
@@ -369,8 +369,8 @@ public final class OperationCatalog {
                             true,
                             List.of("analytics:read"),
                             List.of(),
-                            List.of("200", "401", "403", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getAnalyticsTimeseries",
                     new Operation(
@@ -380,8 +380,8 @@ public final class OperationCatalog {
                             true,
                             List.of("analytics:read"),
                             List.of(),
-                            List.of("200", "401", "403", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getCalendarReadiness",
                     new Operation(
@@ -391,8 +391,8 @@ public final class OperationCatalog {
                             true,
                             List.of("calendar:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getContentTemplate",
                     new Operation(
@@ -402,8 +402,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated", "etag_response"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
                     "getGroup",
                     new Operation(
@@ -413,8 +413,8 @@ public final class OperationCatalog {
                             true,
                             List.of("groups:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated", "etag_response"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
                     "getMe",
                     new Operation(
@@ -424,8 +424,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("200", "401", "403", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getMedia",
                     new Operation(
@@ -435,8 +435,8 @@ public final class OperationCatalog {
                             true,
                             List.of("media:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getMediaContent",
                     new Operation(
@@ -446,8 +446,8 @@ public final class OperationCatalog {
                             true,
                             List.of("media:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated", "binary_response"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "binary_response", "service_unavailable"))),
             Map.entry(
                     "getMobileActivity",
                     new Operation(
@@ -457,8 +457,8 @@ public final class OperationCatalog {
                             true,
                             List.of("analytics:read", "tracking:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "422", "429", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getMobileThread",
                     new Operation(
@@ -468,8 +468,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "422", "429", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getNetwork",
                     new Operation(
@@ -479,8 +479,8 @@ public final class OperationCatalog {
                             true,
                             List.of("networks:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getOpenApi",
                     new Operation(
@@ -501,8 +501,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getPost",
                     new Operation(
@@ -512,8 +512,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated", "etag_response"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
                     "getProject",
                     new Operation(
@@ -523,8 +523,8 @@ public final class OperationCatalog {
                             true,
                             List.of("projects:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated", "etag_response"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
                     "getPublicationJob",
                     new Operation(
@@ -534,8 +534,8 @@ public final class OperationCatalog {
                             true,
                             List.of("jobs:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getSession",
                     new Operation(
@@ -545,8 +545,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getSignatures",
                     new Operation(
@@ -556,8 +556,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("200", "401", "403", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getSignedMediaContent",
                     new Operation(
@@ -578,7 +578,7 @@ public final class OperationCatalog {
                             true,
                             List.of("tracking:read"),
                             List.of(),
-                            List.of("200", "401", "403", "422", "500", "503"),
+                            List.of("200", "401", "403", "422", "429", "500", "503"),
                             List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getTrackingAnalyticsSummary",
@@ -589,7 +589,7 @@ public final class OperationCatalog {
                             true,
                             List.of("tracking:read"),
                             List.of(),
-                            List.of("200", "401", "403", "422", "500", "503"),
+                            List.of("200", "401", "403", "422", "429", "500", "503"),
                             List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getTrackingAnalyticsTimeseries",
@@ -600,7 +600,7 @@ public final class OperationCatalog {
                             true,
                             List.of("tracking:read"),
                             List.of(),
-                            List.of("200", "401", "403", "422", "500", "503"),
+                            List.of("200", "401", "403", "422", "429", "500", "503"),
                             List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "getTrackingLink",
@@ -611,7 +611,7 @@ public final class OperationCatalog {
                             true,
                             List.of("tracking:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500", "503"),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
                             List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
                     "getWebhook",
@@ -622,8 +622,8 @@ public final class OperationCatalog {
                             true,
                             List.of("webhooks:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated", "etag_response"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
                     "getWebhookDelivery",
                     new Operation(
@@ -633,8 +633,8 @@ public final class OperationCatalog {
                             true,
                             List.of("webhooks:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "inviteAgencyClient",
                     new Operation(
@@ -644,8 +644,8 @@ public final class OperationCatalog {
                             true,
                             List.of("agency:write"),
                             List.of("application/json"),
-                            List.of("202", "400", "401", "403", "409", "413", "415", "422", "429", "500"),
-                            List.of("async_job", "authenticated"))),
+                            List.of("202", "400", "401", "403", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("async_job", "authenticated", "service_unavailable"))),
             Map.entry(
                     "listAccounts",
                     new Operation(
@@ -655,8 +655,8 @@ public final class OperationCatalog {
                             true,
                             List.of("accounts:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listAgencyClients",
                     new Operation(
@@ -666,8 +666,8 @@ public final class OperationCatalog {
                             true,
                             List.of("agency:read"),
                             List.of(),
-                            List.of("200", "401", "403", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "listAnalyticsPosts",
                     new Operation(
@@ -677,8 +677,8 @@ public final class OperationCatalog {
                             true,
                             List.of("analytics:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listAnalyticsVkPosts",
                     new Operation(
@@ -688,8 +688,8 @@ public final class OperationCatalog {
                             true,
                             List.of("analytics:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listAuditEvents",
                     new Operation(
@@ -699,8 +699,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listCalendarEvents",
                     new Operation(
@@ -710,8 +710,8 @@ public final class OperationCatalog {
                             true,
                             List.of("calendar:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listContentTemplates",
                     new Operation(
@@ -721,8 +721,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listGroups",
                     new Operation(
@@ -732,8 +732,8 @@ public final class OperationCatalog {
                             true,
                             List.of("groups:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listMedia",
                     new Operation(
@@ -743,8 +743,8 @@ public final class OperationCatalog {
                             true,
                             List.of("media:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listMobileComments",
                     new Operation(
@@ -754,8 +754,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:read"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "422", "429", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "401", "403", "404", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listNetworks",
                     new Operation(
@@ -765,8 +765,8 @@ public final class OperationCatalog {
                             true,
                             List.of("networks:read"),
                             List.of(),
-                            List.of("200", "401", "403", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "listPersonalTokens",
                     new Operation(
@@ -776,8 +776,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("200", "401", "403", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "listPosts",
                     new Operation(
@@ -787,8 +787,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listProjects",
                     new Operation(
@@ -798,8 +798,8 @@ public final class OperationCatalog {
                             true,
                             List.of("projects:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listPublicationJobs",
                     new Operation(
@@ -809,8 +809,8 @@ public final class OperationCatalog {
                             true,
                             List.of("jobs:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listSessions",
                     new Operation(
@@ -820,8 +820,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("200", "401", "403", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "listTrackingAnalyticsLinks",
                     new Operation(
@@ -831,7 +831,7 @@ public final class OperationCatalog {
                             true,
                             List.of("tracking:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500", "503"),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
                             List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listTrackingAnalyticsPosts",
@@ -842,7 +842,7 @@ public final class OperationCatalog {
                             true,
                             List.of("tracking:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500", "503"),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
                             List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listTrackingAnalyticsSources",
@@ -853,7 +853,7 @@ public final class OperationCatalog {
                             true,
                             List.of("tracking:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500", "503"),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
                             List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listTrackingLinks",
@@ -864,7 +864,7 @@ public final class OperationCatalog {
                             true,
                             List.of("tracking:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500", "503"),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
                             List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listWebhookDeliveries",
@@ -875,8 +875,8 @@ public final class OperationCatalog {
                             true,
                             List.of("webhooks:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "404", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "404", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "listWebhooks",
                     new Operation(
@@ -886,8 +886,8 @@ public final class OperationCatalog {
                             true,
                             List.of("webhooks:read"),
                             List.of(),
-                            List.of("200", "400", "401", "403", "422", "500"),
-                            List.of("authenticated", "cursor_pagination"))),
+                            List.of("200", "400", "401", "403", "422", "429", "500", "503"),
+                            List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
                     "login",
                     new Operation(
@@ -908,8 +908,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("204", "401", "403", "500"),
-                            List.of("authenticated"))),
+                            List.of("204", "401", "403", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "logoutAll",
                     new Operation(
@@ -919,8 +919,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:read"),
                             List.of(),
-                            List.of("204", "401", "403", "500"),
-                            List.of("authenticated"))),
+                            List.of("204", "401", "403", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "ping",
                     new Operation(
@@ -934,8 +934,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:read"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "previewCalendarImport",
                     new Operation(
@@ -945,8 +945,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:read"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "413", "415", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "400", "401", "403", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "publishPluginPublication",
                     new Operation(
@@ -956,8 +956,10 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:publish"),
                             List.of("application/json"),
-                            List.of("202", "400", "401", "403", "404", "409", "412", "413", "415", "422", "500"),
-                            List.of("async_job", "authenticated", "idempotency_key"))),
+                            List.of(
+                                    "202", "400", "401", "403", "404", "409", "412", "413", "415", "422", "429", "500",
+                                    "503"),
+                            List.of("async_job", "authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "publishPost",
                     new Operation(
@@ -967,8 +969,10 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:publish"),
                             List.of("application/json"),
-                            List.of("202", "400", "401", "403", "404", "409", "412", "413", "415", "422", "500"),
-                            List.of("async_job", "authenticated", "idempotency_key"))),
+                            List.of(
+                                    "202", "400", "401", "403", "404", "409", "412", "413", "415", "422", "429", "500",
+                                    "503"),
+                            List.of("async_job", "authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "recoverPostTarget",
                     new Operation(
@@ -978,8 +982,10 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:publish"),
                             List.of("application/json"),
-                            List.of("202", "400", "401", "403", "404", "409", "412", "413", "415", "422", "500"),
-                            List.of("async_job", "authenticated", "idempotency_key"))),
+                            List.of(
+                                    "202", "400", "401", "403", "404", "409", "412", "413", "415", "422", "429", "500",
+                                    "503"),
+                            List.of("async_job", "authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "refresh",
                     new Operation(
@@ -1011,8 +1017,14 @@ public final class OperationCatalog {
                             true,
                             List.of("groups:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "412", "413", "415", "422", "428", "500"),
-                            List.of("authenticated", "etag_response", "optimistic_concurrency"))),
+                            List.of(
+                                    "200", "400", "401", "403", "404", "412", "413", "415", "422", "428", "429", "500",
+                                    "503"),
+                            List.of(
+                                    "authenticated",
+                                    "etag_response",
+                                    "optimistic_concurrency",
+                                    "service_unavailable"))),
             Map.entry(
                     "replaceSignatures",
                     new Operation(
@@ -1022,8 +1034,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "413", "415", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "400", "401", "403", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "resendVerification",
                     new Operation(
@@ -1055,8 +1067,10 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:publish", "posts:read"),
                             List.of("application/json"),
-                            List.of("200", "202", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500"),
-                            List.of("async_job", "authenticated", "idempotency_key"))),
+                            List.of(
+                                    "200", "202", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500",
+                                    "503"),
+                            List.of("async_job", "authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "retryPostTargets",
                     new Operation(
@@ -1066,8 +1080,8 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:publish"),
                             List.of("application/json"),
-                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("async_job", "authenticated", "idempotency_key"))),
+                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("async_job", "authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "retryWebhookDelivery",
                     new Operation(
@@ -1077,8 +1091,8 @@ public final class OperationCatalog {
                             true,
                             List.of("webhooks:write"),
                             List.of("application/json"),
-                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("async_job", "authenticated", "idempotency_key"))),
+                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("async_job", "authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "revokeAgencyClient",
                     new Operation(
@@ -1088,8 +1102,8 @@ public final class OperationCatalog {
                             true,
                             List.of("agency:write"),
                             List.of(),
-                            List.of("204", "401", "403", "404", "409", "500"),
-                            List.of("authenticated"))),
+                            List.of("204", "401", "403", "404", "409", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "revokePersonalToken",
                     new Operation(
@@ -1099,8 +1113,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of(),
-                            List.of("204", "401", "403", "404", "500"),
-                            List.of("authenticated"))),
+                            List.of("204", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "revokeSession",
                     new Operation(
@@ -1110,8 +1124,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of(),
-                            List.of("204", "401", "403", "404", "500"),
-                            List.of("authenticated"))),
+                            List.of("204", "401", "403", "404", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "rotatePersonalToken",
                     new Operation(
@@ -1121,8 +1135,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "409", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "409", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "rotateWebhookSecret",
                     new Operation(
@@ -1132,8 +1146,8 @@ public final class OperationCatalog {
                             true,
                             List.of("webhooks:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("authenticated", "etag_response", "idempotency_key"))),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "etag_response", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "schedulePluginPublication",
                     new Operation(
@@ -1143,8 +1157,10 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:publish"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "500"),
-                            List.of("authenticated", "etag_response", "idempotency_key"))),
+                            List.of(
+                                    "200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "429", "500",
+                                    "503"),
+                            List.of("authenticated", "etag_response", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "schedulePost",
                     new Operation(
@@ -1154,8 +1170,14 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:publish"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "500"),
-                            List.of("authenticated", "etag_response", "optimistic_concurrency"))),
+                            List.of(
+                                    "200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "429",
+                                    "500", "503"),
+                            List.of(
+                                    "authenticated",
+                                    "etag_response",
+                                    "optimistic_concurrency",
+                                    "service_unavailable"))),
             Map.entry(
                     "startAccountConnection",
                     new Operation(
@@ -1165,8 +1187,10 @@ public final class OperationCatalog {
                             true,
                             List.of("accounts:write"),
                             List.of("application/json"),
-                            List.of("200", "201", "400", "401", "403", "409", "413", "415", "422", "500", "502"),
-                            List.of("authenticated", "idempotency_key"))),
+                            List.of(
+                                    "200", "201", "400", "401", "403", "409", "413", "415", "422", "429", "500", "502",
+                                    "503"),
+                            List.of("authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "testWebhook",
                     new Operation(
@@ -1176,8 +1200,8 @@ public final class OperationCatalog {
                             true,
                             List.of("webhooks:write"),
                             List.of("application/json"),
-                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("async_job", "authenticated", "idempotency_key"))),
+                            List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("async_job", "authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "unschedulePost",
                     new Operation(
@@ -1187,8 +1211,12 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:publish"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "409", "412", "428", "500"),
-                            List.of("authenticated", "etag_response", "optimistic_concurrency"))),
+                            List.of("200", "401", "403", "404", "409", "412", "428", "429", "500", "503"),
+                            List.of(
+                                    "authenticated",
+                                    "etag_response",
+                                    "optimistic_concurrency",
+                                    "service_unavailable"))),
             Map.entry(
                     "updateContentTemplate",
                     new Operation(
@@ -1198,8 +1226,14 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "412", "413", "415", "422", "428", "500"),
-                            List.of("authenticated", "etag_response", "optimistic_concurrency"))),
+                            List.of(
+                                    "200", "400", "401", "403", "404", "412", "413", "415", "422", "428", "429", "500",
+                                    "503"),
+                            List.of(
+                                    "authenticated",
+                                    "etag_response",
+                                    "optimistic_concurrency",
+                                    "service_unavailable"))),
             Map.entry(
                     "updateGroup",
                     new Operation(
@@ -1209,8 +1243,14 @@ public final class OperationCatalog {
                             true,
                             List.of("groups:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "412", "413", "415", "422", "428", "500"),
-                            List.of("authenticated", "etag_response", "optimistic_concurrency"))),
+                            List.of(
+                                    "200", "400", "401", "403", "404", "412", "413", "415", "422", "428", "429", "500",
+                                    "503"),
+                            List.of(
+                                    "authenticated",
+                                    "etag_response",
+                                    "optimistic_concurrency",
+                                    "service_unavailable"))),
             Map.entry(
                     "updateMe",
                     new Operation(
@@ -1220,8 +1260,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "413", "415", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "400", "401", "403", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "updatePersonalToken",
                     new Operation(
@@ -1231,8 +1271,8 @@ public final class OperationCatalog {
                             true,
                             List.of("profile:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "500"),
-                            List.of("authenticated"))),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "updatePostDraft",
                     new Operation(
@@ -1242,8 +1282,14 @@ public final class OperationCatalog {
                             true,
                             List.of("posts:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "500"),
-                            List.of("authenticated", "etag_response", "optimistic_concurrency"))),
+                            List.of(
+                                    "200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "429",
+                                    "500", "503"),
+                            List.of(
+                                    "authenticated",
+                                    "etag_response",
+                                    "optimistic_concurrency",
+                                    "service_unavailable"))),
             Map.entry(
                     "updateProject",
                     new Operation(
@@ -1253,8 +1299,14 @@ public final class OperationCatalog {
                             true,
                             List.of("projects:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "500"),
-                            List.of("authenticated", "etag_response", "optimistic_concurrency"))),
+                            List.of(
+                                    "200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "429",
+                                    "500", "503"),
+                            List.of(
+                                    "authenticated",
+                                    "etag_response",
+                                    "optimistic_concurrency",
+                                    "service_unavailable"))),
             Map.entry(
                     "updateWebhook",
                     new Operation(
@@ -1264,8 +1316,14 @@ public final class OperationCatalog {
                             true,
                             List.of("webhooks:write"),
                             List.of("application/json"),
-                            List.of("200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "500"),
-                            List.of("authenticated", "etag_response", "optimistic_concurrency"))),
+                            List.of(
+                                    "200", "400", "401", "403", "404", "409", "412", "413", "415", "422", "428", "429",
+                                    "500", "503"),
+                            List.of(
+                                    "authenticated",
+                                    "etag_response",
+                                    "optimistic_concurrency",
+                                    "service_unavailable"))),
             Map.entry(
                     "uploadMedia",
                     new Operation(
@@ -1286,8 +1344,8 @@ public final class OperationCatalog {
                             true,
                             List.of("accounts:write"),
                             List.of(),
-                            List.of("200", "401", "403", "404", "422", "500", "502"),
-                            List.of("authenticated"))),
+                            List.of("200", "401", "403", "404", "422", "429", "500", "502", "503"),
+                            List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "verifyEmail",
                     new Operation(
