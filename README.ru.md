@@ -14,7 +14,7 @@
 До настройки trusted publishing в Maven Central соберите точный тег в локальный Maven-репозиторий:
 
 ```bash
-git clone --branch v0.8.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.8.1 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ cd sdk-java
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.8.0</version>
+  <version>0.8.1</version>
 </dependency>
 ```
 
@@ -69,8 +69,8 @@ Tracking settings, аналитика, ошибки, отмена, пагина�
 
 ## Контракт
 
-- Версия API-контракта: `1.13.0`
-- SHA-256 контракта: `d9a35f79a469753c7a9f65a317bbde1b68a4254c642db2172e92f4827615d382`
+- Версия API-контракта: `1.15.0`
+- SHA-256 контракта: `996827ebe5931cfd03332679b1896c76708554be58fe6b158920c53ba9ee9963`
 - Пользовательские операции: `117/117`
 - Лицензия: MIT
 
@@ -103,3 +103,7 @@ Tracking settings, аналитика, ошибки, отмена, пагина�
 ## Кнопка под фото ВКонтакте
 
 Передайте `"vk_message_button": true` на верхнем уровне запроса проверки или создания черновика. Выберите сообщество с включёнными сообщениями, подключённое через VK ID, и приложите от 1 до 10 фото без видео. Кнопка «Написать сообществу» открывает чат с группой, в которой опубликован пост. В ответе проверьте `options.vk_message_button`, при проверке перед публикацией — `vk_message_button`. В PATCH пропуск поля сохраняет выбор, `false` отключает кнопку. После изменения подтвердите публикацию заново.
+
+## Лимиты запросов
+
+В заголовке `X-VediSMM-Client` передаётся метка `sdk-java`. API, MCP, SDK и плагины одного владельца используют общий лимит. При HTTP 429 дождитесь окончания паузы из `Retry-After` в секундах. Текущий расход виден в [кабинете](https://vedismm.ru/app/api).
