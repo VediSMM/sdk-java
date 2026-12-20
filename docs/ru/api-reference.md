@@ -1,6 +1,6 @@
 # Справочник Java API
 
-Все 118 пользовательских операций доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.
+Все 119 пользовательских операций доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.
 
 ## System
 
@@ -195,6 +195,7 @@
 | Метод SDK | HTTP | Путь | Scopes |
 | --- | --- | --- | --- |
 | `sdk.mobile().getMobileActivity(CallOptions)` | `GET` | `/mobile/activity` | analytics:read, tracking:read |
+| `sdk.mobile().getMobileAudience(CallOptions)` | `GET` | `/mobile/audience` | analytics:read |
 | `sdk.mobile().getMobileThread(CallOptions)` | `GET` | `/mobile/comments/{id}` | posts:read |
 | `sdk.mobile().listMobileComments(CallOptions)` | `GET` | `/mobile/comments` | posts:read |
 | `sdk.mobile().respondMobileThread(CallOptions)` | `POST` | `/mobile/comments/{id}` | posts:publish, posts:read |
