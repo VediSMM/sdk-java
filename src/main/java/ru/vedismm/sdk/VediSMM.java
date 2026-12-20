@@ -154,7 +154,12 @@ public final class VediSMM implements AutoCloseable {
                             "listAnalyticsVkPosts")),
             Map.entry(
                     "mobile",
-                    List.of("getMobileActivity", "getMobileThread", "listMobileComments", "respondMobileThread")),
+                    List.of(
+                            "getMobileActivity",
+                            "getMobileAudience",
+                            "getMobileThread",
+                            "listMobileComments",
+                            "respondMobileThread")),
             Map.entry(
                     "trackingLinks",
                     List.of(

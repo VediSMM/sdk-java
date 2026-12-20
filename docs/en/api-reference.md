@@ -1,6 +1,6 @@
 # Java API reference
 
-All 118 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.
+All 119 user operations are available synchronously and asynchronously. Tables show the synchronous method; the asynchronous variant adds `Async` and returns `CompletableFuture<ApiResponse>`.
 
 ## System
 
@@ -195,6 +195,7 @@ All 118 user operations are available synchronously and asynchronously. Tables s
 | SDK method | HTTP | Path | Scopes |
 | --- | --- | --- | --- |
 | `sdk.mobile().getMobileActivity(CallOptions)` | `GET` | `/mobile/activity` | analytics:read, tracking:read |
+| `sdk.mobile().getMobileAudience(CallOptions)` | `GET` | `/mobile/audience` | analytics:read |
 | `sdk.mobile().getMobileThread(CallOptions)` | `GET` | `/mobile/comments/{id}` | posts:read |
 | `sdk.mobile().listMobileComments(CallOptions)` | `GET` | `/mobile/comments` | posts:read |
 | `sdk.mobile().respondMobileThread(CallOptions)` | `POST` | `/mobile/comments/{id}` | posts:publish, posts:read |

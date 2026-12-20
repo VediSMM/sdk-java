@@ -38,6 +38,27 @@ public final class MobileService extends AbstractService {
     }
 
     /**
+     * Calls the canonical getMobileAudience operation synchronously.
+     *
+     * @param options encoded path, query, headers, body, and call metadata
+     * @return the successful response and transport metadata
+     */
+    @ApiOperation("getMobileAudience")
+    public ApiResponse getMobileAudience(CallOptions options) {
+        return call("getMobileAudience", options);
+    }
+
+    /**
+     * Calls the canonical getMobileAudience operation asynchronously.
+     *
+     * @param options encoded path, query, headers, body, and call metadata
+     * @return a cancellable future for the successful response
+     */
+    public CompletableFuture<ApiResponse> getMobileAudienceAsync(CallOptions options) {
+        return callAsync("getMobileAudience", options);
+    }
+
+    /**
      * Calls the canonical getMobileThread operation synchronously.
      *
      * @param options encoded path, query, headers, body, and call metadata

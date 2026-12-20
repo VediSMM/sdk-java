@@ -9,8 +9,8 @@ $manifest = json_decode(
     flags: JSON_THROW_ON_ERROR,
 );
 
-if (($manifest['operation_count'] ?? null) !== 118 || !is_array($manifest['operations'] ?? null)) {
-    throw new RuntimeException('Canonical SDK manifest must contain exactly 118 operations.');
+if (($manifest['operation_count'] ?? null) !== 119 || !is_array($manifest['operations'] ?? null)) {
+    throw new RuntimeException('Canonical SDK manifest must contain exactly 119 operations.');
 }
 
 /** @param list<string> $values */
