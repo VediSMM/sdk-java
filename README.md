@@ -1,6 +1,6 @@
 # VediSMM Java SDK
 
-Native Java 17+ client for all 117 operations of the VediSMM public user API v1. The SDK provides reusable secure HTTP transport, synchronous and `CompletableFuture` calls, typed exceptions, lazy cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
+Native Java 17+ client for all 118 operations of the VediSMM public user API v1. The SDK provides reusable secure HTTP transport, synchronous and `CompletableFuture` calls, typed exceptions, lazy cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
 
 [Русская документация](README.ru.md) · [English guide](docs/en/guide.md) · [API reference](docs/en/api-reference.md) · [VediSMM API docs](https://vedismm.ru/docs/api)
 
@@ -14,7 +14,7 @@ Native Java 17+ client for all 117 operations of the VediSMM public user API v1.
 Until Maven Central trusted publishing is configured, build the exact immutable source tag into your local Maven repository:
 
 ```bash
-git clone --branch v0.8.1 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.9.0 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ Then add the native package:
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.8.1</version>
+  <version>0.9.0</version>
 </dependency>
 ```
 
@@ -75,9 +75,9 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, errors, asyn
 
 ## Contract
 
-- API contract: `1.15.0`
-- Contract SHA-256: `996827ebe5931cfd03332679b1896c76708554be58fe6b158920c53ba9ee9963`
-- User operations: `117/117`
+- API contract: `1.16.0`
+- Contract SHA-256: `055b1d0b9f4b8614c582684f49efd04224c3d51b30857bd6077a79980d4724fc`
+- User operations: `118/118`
 - License: MIT
 
 ## VK photo layout
@@ -104,7 +104,7 @@ After each successful community wall post, a separate story links to that post. 
 
 Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
 
-[All 117 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
+[All 118 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
 
 ## VK community message button
 
@@ -113,3 +113,7 @@ Send `"vk_message_button": true` at the top level of a constraint check or draft
 ## Request limits
 
 Authenticated requests send `sdk-java` in `X-VediSMM-Client`. API, MCP, SDK and plugin requests share a per-user quota. On HTTP 429, wait for the number of seconds in `Retry-After`. Check usage in the [dashboard](https://vedismm.ru/app/api).
+
+## Audience report
+
+Use `getAnalyticsAudienceReport` under analytics with `analytics:read`. Example request `GET /api/v1/analytics/audience-report?days=30&limit=20&page=1`. Optionally filter by `network` and `account_id`. Read today's UTC totals from `data.overview` and `groups`, latest account readings from `rows` and 7, 30 or 90 days of history including both boundaries from `series`. While `has_more` is true, increment `page` for more accounts. Never sum page summaries. `null` means unavailable. Changes over 1, 7 and 30 days compare objects measured on both dates.
