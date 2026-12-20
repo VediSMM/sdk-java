@@ -1,6 +1,6 @@
 # Справочник Java API
 
-Все 117 пользовательских операций доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.
+Все 118 пользовательских операций доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.
 
 ## System
 
@@ -183,6 +183,7 @@
 | Метод SDK | HTTP | Путь | Scopes |
 | --- | --- | --- | --- |
 | `sdk.analytics().getAnalyticsAudience(CallOptions)` | `GET` | `/analytics/audience` | analytics:read |
+| `sdk.analytics().getAnalyticsAudienceReport(CallOptions)` | `GET` | `/analytics/audience-report` | analytics:read |
 | `sdk.analytics().getAnalyticsNetworks(CallOptions)` | `GET` | `/analytics/networks` | analytics:read |
 | `sdk.analytics().getAnalyticsSummary(CallOptions)` | `GET` | `/analytics/summary` | analytics:read |
 | `sdk.analytics().getAnalyticsTimeseries(CallOptions)` | `GET` | `/analytics/timeseries` | analytics:read |

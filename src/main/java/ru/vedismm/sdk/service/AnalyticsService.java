@@ -38,6 +38,27 @@ public final class AnalyticsService extends AbstractService {
     }
 
     /**
+     * Calls the canonical getAnalyticsAudienceReport operation synchronously.
+     *
+     * @param options encoded path, query, headers, body, and call metadata
+     * @return the successful response and transport metadata
+     */
+    @ApiOperation("getAnalyticsAudienceReport")
+    public ApiResponse getAnalyticsAudienceReport(CallOptions options) {
+        return call("getAnalyticsAudienceReport", options);
+    }
+
+    /**
+     * Calls the canonical getAnalyticsAudienceReport operation asynchronously.
+     *
+     * @param options encoded path, query, headers, body, and call metadata
+     * @return a cancellable future for the successful response
+     */
+    public CompletableFuture<ApiResponse> getAnalyticsAudienceReportAsync(CallOptions options) {
+        return callAsync("getAnalyticsAudienceReport", options);
+    }
+
+    /**
      * Calls the canonical getAnalyticsNetworks operation synchronously.
      *
      * @param options encoded path, query, headers, body, and call metadata

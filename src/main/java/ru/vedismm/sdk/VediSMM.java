@@ -146,6 +146,7 @@ public final class VediSMM implements AutoCloseable {
                     "analytics",
                     List.of(
                             "getAnalyticsAudience",
+                            "getAnalyticsAudienceReport",
                             "getAnalyticsNetworks",
                             "getAnalyticsSummary",
                             "getAnalyticsTimeseries",
