@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Canonical immutable user-operation catalog for VediSMM API contract 1.17.0. */
+/** Canonical immutable user-operation catalog for VediSMM API contract 1.17.1. */
 public final class OperationCatalog {
     private static final Map<String, Operation> OPERATIONS = Map.ofEntries(
             Map.entry(

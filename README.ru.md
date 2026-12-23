@@ -14,7 +14,7 @@
 До настройки trusted publishing в Maven Central соберите точный тег в локальный Maven-репозиторий:
 
 ```bash
-git clone --branch v0.9.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.9.1 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ cd sdk-java
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.9.0</version>
+  <version>0.9.1</version>
 </dependency>
 ```
 
@@ -69,8 +69,8 @@ Tracking settings, аналитика, ошибки, отмена, пагина�
 
 ## Контракт
 
-- Версия API-контракта: `1.17.0`
-- SHA-256 контракта: `12bb6045add55a9cd3fc667c88ab9b6b35ed515f898fb8a56d218ee23ded9724`
+- Версия API-контракта: `1.17.1`
+- SHA-256 контракта: `563557bece567db0b9e0d254ea2d4670b7ac2d4efebf314d21d4dd4c3d048aac`
 - Пользовательские операции: `119/119`
 - Лицензия: MIT
 
