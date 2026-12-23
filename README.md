@@ -14,7 +14,7 @@ Native Java 17+ client for all 119 operations of the VediSMM public user API v1.
 Until Maven Central trusted publishing is configured, build the exact immutable source tag into your local Maven repository:
 
 ```bash
-git clone --branch v0.9.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.9.1 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ Then add the native package:
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.9.0</version>
+  <version>0.9.1</version>
 </dependency>
 ```
 
@@ -75,8 +75,8 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, errors, asyn
 
 ## Contract
 
-- API contract: `1.17.0`
-- Contract SHA-256: `12bb6045add55a9cd3fc667c88ab9b6b35ed515f898fb8a56d218ee23ded9724`
+- API contract: `1.17.1`
+- Contract SHA-256: `563557bece567db0b9e0d254ea2d4670b7ac2d4efebf314d21d4dd4c3d048aac`
 - User operations: `119/119`
 - License: MIT
 
