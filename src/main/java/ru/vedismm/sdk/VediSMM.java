@@ -123,9 +123,16 @@ public final class VediSMM implements AutoCloseable {
                     "calendar",
                     List.of(
                             "commitCalendarImport",
+                            "createRssSource",
+                            "deleteRssSource",
                             "getCalendarReadiness",
+                            "getRssSource",
                             "listCalendarEvents",
-                            "previewCalendarImport")),
+                            "listRssSources",
+                            "pauseRssSource",
+                            "previewCalendarImport",
+                            "previewRssSource",
+                            "updateRssSource")),
             Map.entry(
                     "projects",
                     List.of(

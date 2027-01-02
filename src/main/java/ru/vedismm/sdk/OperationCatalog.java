@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Canonical immutable user-operation catalog for VediSMM API contract 1.18.0. */
+/** Canonical immutable user-operation catalog for VediSMM API contract 1.20.0. */
 public final class OperationCatalog {
     private static final Map<String, Operation> OPERATIONS = Map.ofEntries(
             Map.entry(
@@ -179,6 +179,17 @@ public final class OperationCatalog {
                             List.of("201", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
                             List.of("authenticated", "etag_response", "service_unavailable"))),
             Map.entry(
+                    "createRssSource",
+                    new Operation(
+                            "createRssSource",
+                            "POST",
+                            "/rss/sources",
+                            true,
+                            List.of("posts:publish", "posts:write"),
+                            List.of("application/json"),
+                            List.of("201", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "idempotency_key", "service_unavailable"))),
+            Map.entry(
                     "createTrackingLink",
                     new Operation(
                             "createTrackingLink",
@@ -266,6 +277,17 @@ public final class OperationCatalog {
                             List.of("application/json"),
                             List.of("202", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
                             List.of("async_job", "authenticated", "idempotency_key", "service_unavailable"))),
+            Map.entry(
+                    "deleteRssSource",
+                    new Operation(
+                            "deleteRssSource",
+                            "DELETE",
+                            "/rss/sources/{id}",
+                            true,
+                            List.of("posts:publish", "posts:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "deleteWebhook",
                     new Operation(
@@ -559,6 +581,17 @@ public final class OperationCatalog {
                             List.of("200", "401", "403", "404", "429", "500", "503"),
                             List.of("authenticated", "service_unavailable"))),
             Map.entry(
+                    "getRssSource",
+                    new Operation(
+                            "getRssSource",
+                            "GET",
+                            "/rss/sources/{id}",
+                            true,
+                            List.of("posts:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
+            Map.entry(
                     "getSession",
                     new Operation(
                             "getSession",
@@ -834,6 +867,17 @@ public final class OperationCatalog {
                             List.of("200", "400", "401", "403", "422", "429", "500", "503"),
                             List.of("authenticated", "cursor_pagination", "service_unavailable"))),
             Map.entry(
+                    "listRssSources",
+                    new Operation(
+                            "listRssSources",
+                            "GET",
+                            "/rss/sources",
+                            true,
+                            List.of("posts:read"),
+                            List.of(),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
+            Map.entry(
                     "listSessions",
                     new Operation(
                             "listSessions",
@@ -944,6 +988,17 @@ public final class OperationCatalog {
                             List.of("204", "401", "403", "429", "500", "503"),
                             List.of("authenticated", "service_unavailable"))),
             Map.entry(
+                    "pauseRssSource",
+                    new Operation(
+                            "pauseRssSource",
+                            "POST",
+                            "/rss/sources/{id}/pause",
+                            true,
+                            List.of("posts:publish", "posts:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "idempotency_key", "service_unavailable"))),
+            Map.entry(
                     "ping",
                     new Operation(
                             "ping", "GET", "/ping", false, List.of(), List.of(), List.of("200", "500"), List.of())),
@@ -968,6 +1023,17 @@ public final class OperationCatalog {
                             List.of("posts:read"),
                             List.of("application/json"),
                             List.of("200", "400", "401", "403", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "service_unavailable"))),
+            Map.entry(
+                    "previewRssSource",
+                    new Operation(
+                            "previewRssSource",
+                            "POST",
+                            "/rss/preview",
+                            true,
+                            List.of("posts:read"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
                             List.of("authenticated", "service_unavailable"))),
             Map.entry(
                     "publishPluginPublication",
@@ -1329,6 +1395,17 @@ public final class OperationCatalog {
                                     "etag_response",
                                     "optimistic_concurrency",
                                     "service_unavailable"))),
+            Map.entry(
+                    "updateRssSource",
+                    new Operation(
+                            "updateRssSource",
+                            "PUT",
+                            "/rss/sources/{id}",
+                            true,
+                            List.of("posts:publish", "posts:write"),
+                            List.of("application/json"),
+                            List.of("200", "400", "401", "403", "404", "409", "413", "415", "422", "429", "500", "503"),
+                            List.of("authenticated", "idempotency_key", "service_unavailable"))),
             Map.entry(
                     "updateWebhook",
                     new Operation(

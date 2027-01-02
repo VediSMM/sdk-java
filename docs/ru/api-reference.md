@@ -1,6 +1,6 @@
 # Справочник Java API
 
-Все 119 пользовательских операций доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.
+Все 126 пользовательских операций доступны синхронно и асинхронно. В таблицах показан синхронный метод; асинхронный вариант имеет суффикс `Async` и возвращает `CompletableFuture<ApiResponse>`.
 
 ## System
 
@@ -154,9 +154,16 @@
 | Метод SDK | HTTP | Путь | Scopes |
 | --- | --- | --- | --- |
 | `sdk.calendar().commitCalendarImport(CallOptions)` | `POST` | `/calendar/import/commit` | posts:publish, posts:write |
+| `sdk.calendar().createRssSource(CallOptions)` | `POST` | `/rss/sources` | posts:publish, posts:write |
+| `sdk.calendar().deleteRssSource(CallOptions)` | `DELETE` | `/rss/sources/{id}` | posts:publish, posts:write |
 | `sdk.calendar().getCalendarReadiness(CallOptions)` | `GET` | `/calendar/readiness` | calendar:read |
+| `sdk.calendar().getRssSource(CallOptions)` | `GET` | `/rss/sources/{id}` | posts:read |
 | `sdk.calendar().listCalendarEvents(CallOptions)` | `GET` | `/calendar` | calendar:read |
+| `sdk.calendar().listRssSources(CallOptions)` | `GET` | `/rss/sources` | posts:read |
+| `sdk.calendar().pauseRssSource(CallOptions)` | `POST` | `/rss/sources/{id}/pause` | posts:publish, posts:write |
 | `sdk.calendar().previewCalendarImport(CallOptions)` | `POST` | `/calendar/import/preview` | posts:read |
+| `sdk.calendar().previewRssSource(CallOptions)` | `POST` | `/rss/preview` | posts:read |
+| `sdk.calendar().updateRssSource(CallOptions)` | `PUT` | `/rss/sources/{id}` | posts:publish, posts:write |
 
 ## Projects
 

@@ -48,8 +48,8 @@ foreach ($manifest['operations'] ?? [] as $operation) {
     $grouped[$tag][] = (string) $operation['operation_id'];
 }
 
-if (array_sum(array_map('count', $grouped)) !== 119) {
-    throw new RuntimeException('Service generator requires exactly 119 operations.');
+if (array_sum(array_map('count', $grouped)) !== 126) {
+    throw new RuntimeException('Service generator requires exactly 126 operations.');
 }
 
 function javaString(string $value): string

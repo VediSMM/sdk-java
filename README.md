@@ -1,6 +1,6 @@
 # VediSMM Java SDK
 
-Native Java 17+ client for all 119 operations of the VediSMM public user API v1. The SDK provides reusable secure HTTP transport, synchronous and `CompletableFuture` calls, typed exceptions, lazy cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
+Native Java 17+ client for all 126 operations of the VediSMM public user API v1. The SDK provides reusable secure HTTP transport, synchronous and `CompletableFuture` calls, typed exceptions, lazy cursor pagination, finite job polling, streaming, idempotency helpers, and raw-byte webhook verification. Administrative endpoints are intentionally absent.
 
 [Русская документация](README.ru.md) · [English guide](docs/en/guide.md) · [API reference](docs/en/api-reference.md) · [VediSMM API docs](https://vedismm.ru/docs/api)
 
@@ -14,7 +14,7 @@ Native Java 17+ client for all 119 operations of the VediSMM public user API v1.
 Until Maven Central trusted publishing is configured, build the exact immutable source tag into your local Maven repository:
 
 ```bash
-git clone --branch v0.10.0 --depth 1 https://github.com/VediSMM/sdk-java.git
+git clone --branch v0.11.0 --depth 1 https://github.com/VediSMM/sdk-java.git
 cd sdk-java
 ./mvnw -q -DskipTests install
 ```
@@ -25,7 +25,7 @@ Then add the native package:
 <dependency>
   <groupId>ru.vedismm</groupId>
   <artifactId>vedismm-sdk</artifactId>
-  <version>0.10.0</version>
+  <version>0.11.0</version>
 </dependency>
 ```
 
@@ -75,9 +75,9 @@ See the [guide](docs/en/guide.md) for tracking settings, analytics, errors, asyn
 
 ## Contract
 
-- API contract: `1.18.0`
-- Contract SHA-256: `75931a4ec965531ce1c31e5870fa7258b7828af066a5f7b2dd5e847f95c453c0`
-- User operations: `119/119`
+- API contract: `1.20.0`
+- Contract SHA-256: `1bc1a3bc9b419509a78feac30e177260600c4b70338ca84c14ffeccb5a47ed28`
+- User operations: `126/126`
 - License: MIT
 
 ## VK photo layout
@@ -104,7 +104,7 @@ After each successful community wall post, a separate story links to that post. 
 
 Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
 
-[All 119 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
+[All 126 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
 
 ## VK community message button
 
